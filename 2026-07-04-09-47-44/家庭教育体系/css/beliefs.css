@@ -1,0 +1,10 @@
+/* ===== Core Beliefs Cards ===== */
+.beliefs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.belief-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.belief-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.belief-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--tag-bg);margin-bottom:16px}
+.belief-card-icon svg{width:22px;height:22px;color:var(--accent)}
+.belief-card h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.belief-card .summary{font-size:14px;color:var(--text-secondary);line-height:1.5}
+.belief-card .detail{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .4s,padding-top .4s;font-size:14px;color:var(--text-secondary);line-height:1.7;opacity:0;padding-top:0}
+.belief-card.expanded .detail{max-height:200px;opacity:1;padding-top:16px}

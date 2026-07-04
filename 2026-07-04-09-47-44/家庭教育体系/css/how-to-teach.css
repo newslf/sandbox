@@ -1,0 +1,44 @@
+/* ===== Role Model Table ===== */
+.role-model-wrap{max-width:800px;margin:0 auto}
+.role-model-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.role-model-table th{padding:14px 20px;font-size:14px;font-weight:700;text-align:left;background:var(--code-bg)}
+.role-model-table th:first-child{color:var(--danger)}
+.role-model-table th:last-child{color:var(--success)}
+.role-model-table td{padding:14px 20px;font-size:15px;border-top:1px solid var(--border-light)}
+.role-model-table tr:nth-child(even) td{background:var(--code-bg)}
+.role-model-insight{margin-top:20px;padding:16px 20px;border-radius:var(--radius-sm);background:var(--tag-bg);font-size:14px;color:var(--text-secondary);line-height:1.6}
+.role-model-insight strong{color:var(--accent)}
+
+/* ===== Game Theory ===== */
+.game-theory{max-width:900px;margin:0 auto}
+.game-theory-intro{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:32px;padding:20px 24px;border-radius:var(--radius-sm);background:var(--code-bg)}
+.game-three-elements{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.game-elem{padding:16px;border-radius:var(--radius-sm);background:var(--card-bg);border:1px solid var(--border);font-size:14px;color:var(--text);text-align:center;font-weight:600}
+.game-diagram{background:var(--card-bg);border-radius:var(--radius);padding:28px;border:1px solid var(--border);overflow-x:auto}
+.game-diagram svg{width:100%;min-width:600px;height:auto}
+.game-controls{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.game-btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;transition:all .2s;border:2px solid transparent}
+.game-btn.persist{background:var(--success-light);color:var(--success);border-color:var(--success)}
+.game-btn.persist:hover{background:var(--success);color:#fff}
+.game-btn.yield{background:var(--danger-light);color:var(--danger);border-color:var(--danger)}
+.game-btn.yield:hover{background:var(--danger);color:#fff}
+.game-btn.reset{background:var(--code-bg);color:var(--text-secondary);border-color:var(--border)}
+.game-btn.reset:hover{background:var(--border)}
+@keyframes nodePop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.game-node.active{animation:nodePop .5s ease}
+
+/* ===== Trap Accordion ===== */
+.traps-wrap{max-width:800px;margin:32px auto 0}
+.traps-wrap h4{font-size:18px;margin-bottom:16px;color:var(--text)}
+.trap-item{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+.trap-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;font-size:15px;font-weight:600;background:var(--card-bg);transition:background .2s}
+.trap-header:hover{background:var(--code-bg)}
+.trap-header .arrow{transition:transform .3s;font-size:12px;color:var(--text-muted)}
+.trap-item.open .trap-header .arrow{transform:rotate(180deg)}
+.trap-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;background:var(--code-bg)}
+.trap-item.open .trap-body{max-height:300px;padding:16px 20px}
+.trap-body p{margin-bottom:8px;font-size:14px;color:var(--text-secondary)}
+.trap-body p:last-child{margin-bottom:0}
+.trap-body .label{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-right:8px}
+.trap-body .label.trap-label{background:var(--danger-light);color:var(--danger)}
+.trap-body .label.lesson-label{background:var(--success-light);color:var(--success)}

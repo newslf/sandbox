@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家长的养育工具箱 · 5岁+家庭教育体系</title>
+
+<!-- ===== CSS Modules ===== -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/beliefs.css">
+<link rel="stylesheet" href="css/how-to-teach.css">
+<link rel="stylesheet" href="css/dimensions.css">
+<link rel="stylesheet" href="css/daily-practice.css">
+<link rel="stylesheet" href="css/consensus.css">
+<link rel="stylesheet" href="css/checklist.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">🏠 养育工具箱</span>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link active" href="#beliefs">核心信念</a>
+      <a class="nav-link" href="#how">怎么教</a>
+      <a class="nav-link" href="#what">教什么</a>
+      <a class="nav-link" href="#daily">日常实操</a>
+      <a class="nav-link" href="#base">底座保障</a>
+      <a class="nav-link" href="#check">自查清单</a>
+    </div>
+    <div style="display:flex;align-items:center">
+      <button class="theme-toggle" id="themeToggle" aria-label="切换暗色模式" title="切换暗色/亮色模式">☀️</button>
+      <button class="nav-hamburger" id="hamburger" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#beliefs">核心信念</a>
+  <a href="#how">怎么教</a>
+  <a href="#what">教什么</a>
+  <a href="#daily">日常实操</a>
+  <a href="#base">底座保障</a>
+  <a href="#check">自查清单</a>
+</div>
+
+<!-- ===== Hero / Framework Diagram ===== -->
+<header class="hero" id="top">
+  <div class="container">
+    <h1>家长的养育工具箱</h1>
+    <p>5岁+ 家庭教育 · 榜样与规矩体系</p>
+
+    <!-- Desktop SVG Diagram -->
+    <div class="framework-diagram">
+      <svg viewBox="0 0 850 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- Top: Core Beliefs -->
+        <rect x="275" y="10" width="300" height="56" rx="12" fill="var(--accent)" opacity="0.15"/>
+        <text x="425" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="var(--accent)">核心信念</text>
+
+        <!-- Lines from core beliefs -->
+        <line x1="425" y1="66" x2="220" y2="100" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+        <line x1="425" y1="66" x2="630" y2="100" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+
+        <!-- Pillar 1 -->
+        <g class="framework-node" onclick="document.querySelector('#how').scrollIntoView({behavior:'smooth'})">
+          <rect x="110" y="100" width="220" height="48" rx="10" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="220" y="129" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">怎么教（方法论）</text>
+          <text x="220" y="142" text-anchor="middle" font-size="11" fill="var(--text-secondary)">言传身教 · 刚性执行</text>
+        </g>
+
+        <!-- Pillar 2 -->
+        <g class="framework-node" onclick="document.querySelector('#what').scrollIntoView({behavior:'smooth'})">
+          <rect x="520" y="100" width="220" height="48" rx="10" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="630" y="129" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">教什么（内容体系）</text>
+          <text x="630" y="142" text-anchor="middle" font-size="11" fill="var(--text-secondary)">五大维度</text>
+        </g>
+
+        <!-- Divider line -->
+        <line x1="50" y1="170" x2="800" y2="170" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="8,4"/>
+
+        <!-- Lines from pillars to daily -->
+        <line x1="220" y1="148" x2="300" y2="200" stroke="var(--border)" stroke-width="1.5"/>
+        <line x1="630" y1="148" x2="550" y2="200" stroke="var(--border)" stroke-width="1.5"/>
+
+        <!-- Daily Practice -->
+        <g class="framework-node" onclick="document.querySelector('#daily').scrollIntoView({behavior:'smooth'})">
+          <rect x="200" y="200" width="200" height="44" rx="10" fill="var(--card-bg)" stroke="var(--success)" stroke-width="2"/>
+          <text x="300" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">日常实操</text>
+          <text x="300" y="239" text-anchor="middle" font-size="11" fill="var(--text-secondary)">陪伴·磕碰·不指责</text>
+        </g>
+
+        <!-- Base Foundation -->
+        <g class="framework-node" onclick="document.querySelector('#base').scrollIntoView({behavior:'smooth'})">
+          <rect x="450" y="200" width="200" height="44" rx="10" fill="var(--card-bg)" stroke="var(--success)" stroke-width="2"/>
+          <text x="550" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">底座保障</text>
+          <text x="550" y="239" text-anchor="middle" font-size="11" fill="var(--text-secondary)">夫妻协同六大共识</text>
+        </g>
+
+        <!-- Bottom bar -->
+        <rect x="260" y="275" width="330" height="32" rx="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="425" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">底线：刚性执行 · 博弈不退</text>
+
+        <!-- Connecting lines to bottom -->
+        <line x1="300" y1="244" x2="390" y2="275" stroke="var(--border)" stroke-width="1"/>
+        <line x1="550" y1="244" x2="460" y2="275" stroke="var(--border)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Mobile: Text-based navigation -->
+    <div class="framework-diagram-mobile">
+      <a href="#beliefs">💡 核心信念</a>
+      <a href="#how">🧭 怎么教 · 方法论</a>
+      <a href="#what">📚 教什么 · 五大维度</a>
+      <a href="#daily">🏠 日常实操</a>
+      <a href="#base">🤝 底座保障 · 夫妻共识</a>
+      <a href="#check">✅ 自查清单</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Section 1: Core Beliefs ===== -->
+<section class="section" id="beliefs">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <h2 class="section-title">核心信念</h2>
+      <p class="section-subtitle">一切教养方法的前提——这三条是根基</p>
+    </div>
+    <div class="beliefs-grid">
+      <div class="belief-card" onclick="this.classList.toggle('expanded')">
+        <div class="belief-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>教养 = 榜样而非说教</h3>
+        <p class="summary">孩子不听你怎么说，只看你怎么做</p>
+        <div class="detail">5 岁以上的孩子已经能准确识别"你说了但你没做到"。要求孩子做到的，自己先做。不要求孩子做的事，自己也不做。身教先于言传。</div>
+      </div>
+      <div class="belief-card" onclick="this.classList.toggle('expanded')">
+        <div class="belief-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>规矩 = 执行到底</h3>
+        <p class="summary">你退他进，底线不可退让</p>
+        <div class="detail">规矩的效力 = 你能承受多少次"不舒服"而不让步。规矩不在多，在立了就必须执行到底。每一次放水都是给对方递武器。</div>
+      </div>
+      <div class="belief-card" onclick="this.classList.toggle('expanded')">
+        <div class="belief-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>基础 = 夫妻同频</h3>
+        <p class="summary">夫妻不一致，孩子学会的第一件事就是钻空子</p>
+        <div class="detail">有分歧关起门吵。在孩子面前，一个人的决定就是两个人的决定。统一战线是规矩生效的第一前提。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 2: How to Teach ===== -->
+<section class="section" id="how" style="background:var(--code-bg)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+      <h2 class="section-title">怎么教</h2>
+      <p class="section-subtitle">两大方法论支柱：言传身教 + 刚性执行</p>
+    </div>
+
+    <!-- 2.1 Role Model Table -->
+    <div class="role-model-wrap" style="margin-bottom:56px">
+      <h3 style="text-align:center;font-size:20px;margin-bottom:24px">言传身教对照表</h3>
+      <table class="role-model-table">
+        <thead><tr><th>你要求孩子……</th><th>你自己得做到……</th></tr></thead>
+        <tbody>
+          <tr><td>对人礼貌</td><td>对长辈、对服务员、对外卖员都礼貌</td></tr>
+          <tr><td>不乱发脾气</td><td>你在压力下怎么表达情绪</td></tr>
+          <tr><td>不沉迷手机</td><td>你在孩子面前放下手机，拿起书</td></tr>
+          <tr><td>诚实</td><td>你不当着孩子面撒那种"方便的谎"</td></tr>
+          <tr><td>坚持做完</td><td>你有始有终，不半途而废</td></tr>
+        </tbody>
+      </table>
+      <div class="role-model-insight">孩子像海绵一样吸收的是你 <strong>压力下的样子</strong>——你心情好时的表现不说明问题，你累了、烦了的时候才是他真正学的。</div>
+    </div>
+
+    <!-- 2.2 Game Theory -->
+    <div class="game-theory">
+      <h3 style="text-align:center;font-size:20px;margin-bottom:20px">刚性执行 · 博弈论</h3>
+      <div class="game-theory-intro">小孩从 3 岁开始就在不断试探：哭闹能不能突破？撒娇能不能突破？找爷爷奶奶能不能突破？<strong>规矩的效力 = 你能承受多少次"不舒服"而不让步。</strong></div>
+      <div class="game-three-elements">
+        <div class="game-elem">规矩少<br>但每一条必须执行</div>
+        <div class="game-elem">后果明确<br>且不可谈判</div>
+        <div class="game-elem">大人不起情绪<br>只执行后果</div>
+      </div>
+
+      <!-- Game Theory SVG -->
+      <div class="game-diagram">
+        <svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" id="gameSvg">
+          <!-- Top path: Persist (green) -->
+          <g id="pathPersist">
+            <rect id="p-node1" x="30" y="20" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">大人坚持底线</text>
+
+            <rect id="p-node2" x="230" y="20" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="295" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">孩子试探后接受</text>
+
+            <rect id="p-node3" x="430" y="20" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="495" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">规矩稳固</text>
+
+            <line x1="160" y1="42" x2="228" y2="42" stroke="var(--border)" stroke-width="2" marker-end="url(#arrGray)"/>
+            <line x1="360" y1="42" x2="428" y2="42" stroke="var(--border)" stroke-width="2" marker-end="url(#arrGray)"/>
+
+            <text x="495" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--success)" id="p-label" opacity="0.3">✓ 孩子的安全感来自清晰的边界</text>
+          </g>
+
+          <!-- Bottom path: Yield (red) -->
+          <g id="pathYield">
+            <rect id="y-node1" x="30" y="130" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="95" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">大人放水一次</text>
+
+            <rect id="y-node2" x="230" y="130" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="295" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">孩子变本加厉</text>
+
+            <rect id="y-node3" x="430" y="130" width="130" height="44" rx="8" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="495" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">"退无可退"</text>
+
+            <line x1="160" y1="152" x2="228" y2="152" stroke="var(--border)" stroke-width="2" marker-end="url(#arrGray)"/>
+            <line x1="360" y1="152" x2="428" y2="152" stroke="var(--border)" stroke-width="2" marker-end="url(#arrGray)"/>
+
+            <text x="495" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="var(--danger)" id="y-label" opacity="0.3">✗ 每次退让都在喂养下一次更强烈的试探</text>
+          </g>
+
+          <!-- Legend -->
+          <rect x="640" y="20" width="120" height="24" rx="6" fill="var(--success)"/>
+          <text x="700" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">坚持到底 ✓</text>
+          <rect x="640" y="140" width="120" height="24" rx="6" fill="var(--danger)"/>
+          <text x="700" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">退让放水 ✗</text>
+
+          <defs>
+            <marker id="arrGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--success)"/></marker>
+            <marker id="arrRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--danger)"/></marker>
+            <marker id="arrGray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--border)"/></marker>
+          </defs>
+        </svg>
+      </div>
+      <div class="game-controls">
+        <button class="game-btn persist" onclick="animateGamePath('persist')">查看"坚持到底"</button>
+        <button class="game-btn yield" onclick="animateGamePath('yield')">查看"退让放水"</button>
+        <button class="game-btn reset" onclick="resetGamePath()">重置</button>
+      </div>
+
+      <!-- Trap Accordion -->
+      <div class="traps-wrap">
+        <h4>常见博弈陷阱</h4>
+        <div class="trap-item">
+          <div class="trap-header" onclick="this.parentElement.classList.toggle('open')">公共场所哭闹 <span class="arrow">▼</span></div>
+          <div class="trap-body">
+            <p><span class="label trap-label">陷阱</span>怕丢脸而让步</p>
+            <p><span class="label lesson-label">教训</span>他学会了"在人前闹有用"</p>
+          </div>
+        </div>
+        <div class="trap-item">
+          <div class="trap-header" onclick="this.parentElement.classList.toggle('open')">说"妈妈同意" <span class="arrow">▼</span></div>
+          <div class="trap-body">
+            <p><span class="label trap-label">陷阱</span>大人没对齐</p>
+            <p><span class="label lesson-label">教训</span>孩子学会了挑拨</p>
+          </div>
+        </div>
+        <div class="trap-item">
+          <div class="trap-header" onclick="this.parentElement.classList.toggle('open')">你累了 <span class="arrow">▼</span></div>
+          <div class="trap-body">
+            <p><span class="label trap-label">陷阱</span>今天放水一次</p>
+            <p><span class="label lesson-label">教训</span>下次趁你累的时候闹</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 3: What to Teach ===== -->
+<section class="section" id="what">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h2 class="section-title">教什么</h2>
+      <p class="section-subtitle">五大维度：每一条都包含"父母怎么做榜样"和"该立什么规矩"</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="dim-progress" id="dimProgress"><span>已查看 <strong id="dimCount" style="color:var(--accent)">1</strong>/5 个维度</span><div class="dim-progress-bar"><div class="dim-progress-fill" id="dimProgressFill" style="width:20%"></div></div></div>
+
+    <!-- Tabs -->
+    <div class="dim-tabs" id="dimTabs" role="tablist">
+      <button class="dim-tab active" role="tab" data-dim="money" aria-selected="true">💰 金钱观</button>
+      <button class="dim-tab" role="tab" data-dim="virtue">⭐ 品德修养</button>
+      <button class="dim-tab" role="tab" data-dim="character">🔥 品格意志</button>
+      <button class="dim-tab" role="tab" data-dim="habit">🕐 行为习惯</button>
+      <button class="dim-tab" role="tab" data-dim="social">👥 社交能力</button>
+    </div>
+
+    <!-- Panels -->
+    <div class="dim-content" id="dimPanels">
+      <div class="dim-panel active" data-dim="money">
+        <div class="dim-columns">
+          <div class="dim-col parents"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>父母怎么做榜样</h4><ul><li>不情绪化消费，不把"买东西"当解药</li><li>让孩子看到你在等（延迟满足）</li><li>公开讨论家庭的经济选择，透明权衡</li></ul></div>
+          <div class="dim-col rules"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>该立什么规矩</h4><ul><li>零花钱制度：定额、定时、自己决定怎么花，花完了不补</li><li>家务是义务不给钱，额外劳动可以给报酬</li><li>"等一等"训练：想要玩具不等于立刻买</li></ul></div>
+        </div>
+      </div>
+      <div class="dim-panel" data-dim="virtue">
+        <div class="dim-columns">
+          <div class="dim-col parents"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>父母怎么做榜样</h4><ul><li>你怎么对长辈说话，他怎么对你说话</li><li>夫妻是否在孩子面前互相体贴</li><li>对保洁、外卖小哥也说谢谢</li><li>不当孩子面说"电话里说我不在"</li></ul></div>
+          <div class="dim-col rules"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>该立什么规矩</h4><ul><li>感谢仪式：看着对方眼睛说谢谢</li><li>后果自担：弄坏别人东西自己道歉补救</li><li>不在孩子面前贬低老师、亲戚、邻居</li></ul></div>
+        </div>
+      </div>
+      <div class="dim-panel" data-dim="character">
+        <div class="dim-columns">
+          <div class="dim-col parents"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>父母怎么做榜样</h4><ul><li>在孩子面前承认"这件事我有点紧张，但我想试试"</li><li>在孩子面前把困难的事坚持做完</li><li>被拒绝时展示"好吧，下次再来"的反应</li></ul></div>
+          <div class="dim-col rules"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>该立什么规矩</h4><ul><li>不代劳：5岁+能做的事坚决不帮忙</li><li>允许失败但要求复盘："你觉得哪里歪了？"</li><li>试试再说：他不敢时，问"猜猜最坏结果？"</li></ul></div>
+        </div>
+      </div>
+      <div class="dim-panel" data-dim="habit">
+        <div class="dim-columns">
+          <div class="dim-col parents"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>父母怎么做榜样</h4><ul><li>作息规律：你自己几点睡几点起</li><li>整洁：你有没有乱扔东西</li><li>情绪管理："我现在很生气，我需要安静十分钟"</li></ul></div>
+          <div class="dim-col rules"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>该立什么规矩</h4><ul><li>固定作息，周末浮动不超过30分钟</li><li>自理清单：收拾玩具、穿脱衣、洗漱</li><li>屏幕时间固定：计时器响就关</li><li>情绪规则：可以生气，不打人不骂人</li></ul></div>
+        </div>
+      </div>
+      <div class="dim-panel" data-dim="social">
+        <div class="dim-columns">
+          <div class="dim-col parents"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>父母怎么做榜样</h4><ul><li>你当孩子面跟人分享过吗？</li><li>你跟配偶有没有一起完成一件事？</li><li>你拿他东西前先问过他吗？</li></ul></div>
+          <div class="dim-col rules"><h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>该立什么规矩</h4><ul><li>轮流原则：公共玩具排队轮流</li><li>自己解决冲突：先观察再介入</li><li>"被拒绝很正常"</li><li>道歉前确认他是否真觉得自己错了</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 4: Daily Practice ===== -->
+<section class="section" id="daily" style="background:var(--code-bg)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h2 class="section-title">日常实操</h2>
+      <p class="section-subtitle">陪伴进退 · 磕碰处理 · 夫妻间不指责</p>
+    </div>
+
+    <!-- 4.1 Companionship Spectrum -->
+    <div class="spectrum-wrap" style="margin-bottom:56px">
+      <h3 style="font-size:18px;margin-bottom:20px;text-align:center">陪伴进退光谱</h3>
+      <div class="spectrum-bars" id="spectrumBars">
+        <div class="spectrum-bar fake" style="background:#E07A5F" data-idx="0">
+          <span class="bar-label">主导控制</span>
+          <span class="bar-badge warn">⚠ 伪需求</span>
+        </div>
+        <div class="spectrum-bar fake" style="background:#E88B6A" data-idx="1">
+          <span class="bar-label">焦虑监视</span>
+          <span class="bar-badge warn">⚠ 伪需求</span>
+        </div>
+        <div class="spectrum-bar" style="background:#C9A96E" data-idx="2">
+          <span class="bar-label">并行共玩</span>
+        </div>
+        <div class="spectrum-bar" style="background:#81B29A" data-idx="3">
+          <span class="bar-label">在场可及</span>
+          <span class="bar-badge star">⭐ 目标</span>
+        </div>
+        <div class="spectrum-bar" style="background:#6A9B8A" data-idx="4">
+          <span class="bar-label">独立放养</span>
+        </div>
+      </div>
+      <div class="spectrum-tooltip visible" id="spectrumTooltip">
+        <h5 id="specTitle">在场可及</h5>
+        <p id="specDesc">5岁+ 孩子的目标状态。大人在旁边做自己的事，孩子需要时能立刻找到你。</p>
+      </div>
+      <div class="spectrum-principle"><strong>进退原则：</strong>默认让孩子自己玩或和同伴玩。大人不主动介入，除非：安全风险、社交冲突卡住、情绪崩溃、孩子主动邀请。<strong>介入前观察 3 秒。</strong></div>
+    </div>
+
+    <!-- 4.2 Bumps & Accidents -->
+    <div class="flow-wrap" style="margin-bottom:56px">
+      <h3 style="font-size:18px;margin-bottom:8px;text-align:center">磕碰与意外处理</h3>
+      <div class="flow-core">孩子摔倒后第一反应是看你的脸——<strong>你慌他慌，你稳他稳。</strong></div>
+
+      <!-- Wrong Reactions Flip Cards -->
+      <h4 style="font-size:16px;margin-bottom:16px;text-align:center;color:var(--danger)">四种不该做的反应（点击翻转）</h4>
+      <div class="wrong-cards">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front"><h4>惊慌放大</h4><p>"天哪！怎么了！疼不疼！"</p></div>
+            <div class="flip-card-back"><h4>实际教了什么？</h4><p>小事 = 灾难。世界很危险。</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front"><h4>指责说教</h4><p>"跟你说了别跑！谁让你不听！"</p></div>
+            <div class="flip-card-back"><h4>实际教了什么？</h4><p>疼 + 羞耻 = 下次不告诉你。</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front"><h4>甩锅外物</h4><p>"坏桌子！打它！"</p></div>
+            <div class="flip-card-back"><h4>实际教了什么？</h4><p>永远是别人的错。</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front"><h4>冷漠压制</h4><p>"没事没事，别哭了"</p></div>
+            <div class="flip-card-back"><h4>实际教了什么？</h4><p>你的感受不重要，不该表达。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Second Flow -->
+      <h4 style="font-size:16px;margin-bottom:16px;text-align:center;color:var(--success)">正确的做法：3 秒观察法</h4>
+      <div class="flow-diagram">
+        <svg viewBox="0 0 780 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Step 1 -->
+          <rect x="20" y="60" width="160" height="60" rx="10" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="100" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--success)">第 1 秒</text>
+          <text x="100" y="105" text-anchor="middle" font-size="12" fill="var(--text-secondary)">稳住自己</text>
+          <line x1="180" y1="90" x2="240" y2="90" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSucc)"/>
+
+          <!-- Step 2 -->
+          <rect x="250" y="60" width="160" height="60" rx="10" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="330" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--success)">第 2 秒</text>
+          <text x="330" y="105" text-anchor="middle" font-size="12" fill="var(--text-secondary)">看孩子</text>
+          <line x1="410" y1="90" x2="470" y2="90" stroke="var(--success)" stroke-width="2" marker-end="url(#arrSucc)"/>
+
+          <!-- Step 3 -->
+          <rect x="480" y="60" width="160" height="60" rx="10" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="560" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--success)">第 3 秒</text>
+          <text x="560" y="105" text-anchor="middle" font-size="12" fill="var(--text-secondary)">判断伤情</text>
+
+          <!-- 4 branches -->
+          <line x1="560" y1="120" x2="180" y2="165" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="560" y1="120" x2="360" y2="165" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="560" y1="120" x2="530" y2="165" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="560" y1="120" x2="700" y2="165" stroke="var(--border)" stroke-width="1.5"/>
+
+          <rect x="100" y="165" width="150" height="28" rx="6" fill="var(--card-bg)" stroke="var(--success)" stroke-width="1.5"/>
+          <text x="175" y="184" text-anchor="middle" font-size="12" fill="var(--success)">没大碍 · 继续玩</text>
+
+          <rect x="290" y="165" width="140" height="28" rx="6" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="360" y="184" text-anchor="middle" font-size="12" fill="var(--accent)">哭了 · 接纳情绪</text>
+
+          <rect x="460" y="165" width="140" height="28" rx="6" fill="var(--card-bg)" stroke="var(--danger)" stroke-width="1.5"/>
+          <text x="530" y="184" text-anchor="middle" font-size="12" fill="var(--danger)">真受伤 · 最小干预</text>
+
+          <rect x="630" y="165" width="140" height="28" rx="6" fill="var(--card-bg)" stroke="var(--text-secondary)" stroke-width="1.5"/>
+          <text x="700" y="184" text-anchor="middle" font-size="12" fill="var(--text-secondary)">事后复盘 · 当晚聊</text>
+
+          <defs>
+            <marker id="arrSucc" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--success)"/></marker>
+          </defs>
+        </svg>
+      </div>
+      <div class="flow-branches">
+        <details class="flow-branch"><summary>没大碍 — 继续玩</summary><p>脸保持平静，不过度关注。让他自己爬起来继续玩。你的淡定就是最大的安全感。</p></details>
+        <details class="flow-branch"><summary>哭了 — 接纳情绪</summary><p>蹲下来："摔疼了是吧？"承认情绪但不放大。抱一下，等他平静。不讲道理。</p></details>
+        <details class="flow-branch"><summary>真受伤 — 最小干预</summary><p>处理伤口时不带惊慌。处理后允许他自己决定要不要继续玩。不因受伤而获得特权。</p></details>
+        <details class="flow-branch"><summary>事后复盘</summary><p>当晚轻轻聊："今天摔那一下，你觉得怎么发生的？"让他自己想出答案，比你说的管用百倍。</p></details>
+      </div>
+    </div>
+
+    <!-- 4.3 No Blame -->
+    <div>
+      <h3 style="font-size:18px;margin-bottom:20px;text-align:center">夫妻间不出言指责</h3>
+      <div class="three-harms">
+        <div class="harm-card"><strong>伤害孩子</strong>他看到父母互相指责，学到的模型是"出事 = 找替罪羊"</div>
+        <div class="harm-card"><strong>瓦解统一战线</strong>被指责的一方在孩子面前权威受损</div>
+        <div class="harm-card"><strong>腐蚀夫妻关系</strong>每次指责都在累积"看护者 = 被告"</div>
+      </div>
+      <div class="impact-chain">
+        <svg viewBox="0 0 660 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="18" width="120" height="44" rx="10" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+          <text x="70" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--danger)">当孩子面指责</text>
+          <line x1="130" y1="40" x2="200" y2="40" stroke="var(--danger)" stroke-width="2" marker-end="url(#arrDa)"/>
+          <rect x="210" y="18" width="120" height="44" rx="10" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2" opacity="0.8"/>
+          <text x="270" y="44" text-anchor="middle" font-size="13" fill="var(--danger)">统一战线瓦解</text>
+          <line x1="330" y1="40" x2="400" y2="40" stroke="var(--danger)" stroke-width="2" marker-end="url(#arrDa)"/>
+          <rect x="410" y="18" width="120" height="44" rx="10" fill="var(--danger)" stroke="var(--danger)" stroke-width="2"/>
+          <text x="470" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">孩子钻空子</text>
+          <line x1="530" y1="40" x2="580" y2="40" stroke="var(--danger)" stroke-width="2"/>
+          <text x="640" y="46" text-anchor="middle" font-size="24" fill="var(--danger)">❌</text>
+          <defs><marker id="arrDa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--danger)"/></marker></defs>
+        </svg>
+        <div class="impact-mantra">出事了，先看孩子，不看彼此。找方案，不找责任人。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 5: Base Foundation ===== -->
+<section class="section" id="base">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg></div>
+      <h2 class="section-title">底座保障</h2>
+      <p class="section-subtitle">夫妻协同六大共识——规矩生效的先决条件</p>
+    </div>
+    <div class="consensus-progress" id="consensusProgress">你们已就 <strong style="color:var(--accent)" id="consensusCount">0</strong>/6 条达成一致</div>
+    <div class="consensus-grid" id="consensusGrid">
+      <div class="consensus-card" data-cc="cc-1">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <h4>统一战线</h4>
+        <p>绝不在孩子面前否定对方的管教决定。有分歧，关起门吵。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-1',this)"></div>我们已达成一致</div>
+      </div>
+      <div class="consensus-card" data-cc="cc-2">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h4>规则一致</h4>
+        <p>同一个行为，爸爸和妈妈在场的后果必须相同。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-2',this)"></div>我们已达成一致</div>
+      </div>
+      <div class="consensus-card" data-cc="cc-3">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h4>角色配合</h4>
+        <p>可以有红脸白脸分工，但必须是接力不是拆台。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-3',this)"></div>我们已达成一致</div>
+      </div>
+      <div class="consensus-card" data-cc="cc-4">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+        <h4>奖惩共识</h4>
+        <p>什么该奖、什么该罚、奖什么罚什么——提前对齐。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-4',this)"></div>我们已达成一致</div>
+      </div>
+      <div class="consensus-card" data-cc="cc-5">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg></div>
+        <h4>价值排序</h4>
+        <p>当规矩和成绩/面子冲突时，谁优先？两人答案必须一致。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-5',this)"></div>我们已达成一致</div>
+      </div>
+      <div class="consensus-card" data-cc="cc-6">
+        <div class="consensus-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h4>日常标准</h4>
+        <p>作息、饮食、屏幕时长——写下来，贴冰箱上。</p>
+        <div class="consensus-toggle"><div class="toggle-switch" onclick="toggleConsensus('cc-6',this)"></div>我们已达成一致</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 6: Checklist + Mantra ===== -->
+<section class="section" id="check">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2 class="section-title">每日自查 + 实践口诀</h2>
+      <p class="section-subtitle">每天花 2 分钟，对照这 6 条看看今天的自己</p>
+    </div>
+
+    <!-- Celebration -->
+    <div class="celebration" id="celebration"><div class="msg">🎉 今天全部完成！</div><p style="color:var(--text-secondary);font-size:14px">你是孩子的榜样，今天的你又进步了。</p></div>
+
+    <!-- Streak + History -->
+    <div class="checklist-streak" id="streakWrap">连续打卡 <strong id="streakCount">0</strong> 天</div>
+    <div class="checklist-history" id="historyDots"></div>
+
+    <!-- Checklist -->
+    <div class="checklist-wrap" id="checklistWrap">
+      <div class="checklist-item" data-idx="0" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我今天有没有对孩子说了一套、自己做了一套？</span>
+      </div>
+      <div class="checklist-item" data-idx="1" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我今天立的规矩，有没有因为累/烦/怕丢脸而放水？</span>
+      </div>
+      <div class="checklist-item" data-idx="2" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我今天有没有在孩子面前指责/埋怨配偶？</span>
+      </div>
+      <div class="checklist-item" data-idx="3" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我今天有没有在孩子不需要我的时候主动介入？</span>
+      </div>
+      <div class="checklist-item" data-idx="4" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我今天在孩子需要我时，给出的是"完整在场"还是"心不在焉"？</span>
+      </div>
+      <div class="checklist-item" data-idx="5" onclick="toggleCheck(this)">
+        <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="check-text">我和配偶这周有没有就某个规矩标准发生过不一致？</span>
+      </div>
+    </div>
+    <div class="checklist-actions">
+      <button class="btn btn-outline" onclick="resetChecklist()">重置今日检查</button>
+    </div>
+
+    <!-- Mantra Cards -->
+    <div style="margin-top:64px">
+      <h3 style="text-align:center;font-size:20px;margin-bottom:24px">四句口诀</h3>
+      <div class="mantra-wrap">
+        <div class="mantra-cards">
+          <div class="mantra-card">身教先于言传，<br>执行胜于口号。</div>
+          <div class="mantra-card">规矩少而必行，<br>底线退无可退。</div>
+          <div class="mantra-card">出事不找责任，<br>复盘不赶当下。</div>
+          <div class="mantra-card">夫妻同频共振，<br>孩子才知边界。</div>
+        </div>
+        <button class="mantra-copy-btn" id="mantraCopyBtn" onclick="copyMantra()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyText">一键复制全部口诀</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="footer-actions">
+    <button class="btn btn-outline" onclick="window.print()" style="display:flex;align-items:center;gap:6px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 12H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      打印此页
+    </button>
+  </div>
+  <p>家长的养育工具箱 · v1.0 · 2026</p>
+</footer>
+
+<!-- ===== Back to Top ===== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部">↑</button>
+
+<!-- ===== Reset Confirmation Modal ===== -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <h3>确认重置</h3>
+    <p>将清空今日所有的自查记录，确定要重置吗？</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="confirmReset()">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JS Modules (load order matters) ===== -->
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/game-theory.js"></script>
+<script src="js/dimensions.js"></script>
+<script src="js/spectrum.js"></script>
+<script src="js/consensus.js"></script>
+<script src="js/checklist.js"></script>
+<script src="js/mantra.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

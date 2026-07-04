@@ -1,0 +1,28 @@
+/* ===== Checklist ===== */
+.checklist-wrap{max-width:650px;margin:0 auto}
+.checklist-history{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.checklist-dot{width:14px;height:14px;border-radius:50%;background:var(--border-light);transition:background .3s}
+.checklist-dot.done{background:var(--success)}
+.checklist-streak{text-align:center;font-size:14px;color:var(--text-secondary);margin-bottom:20px}
+.checklist-streak strong{color:var(--accent);font-size:18px}
+.checklist-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-light);cursor:pointer;transition:all .2s}
+.checklist-item:hover{background:var(--code-bg);padding-left:8px;border-radius:6px;margin:0 -8px;padding-right:8px}
+.checklist-item.checked .check-text{color:var(--text-muted);text-decoration:line-through}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.checklist-item.checked .check-box{background:var(--success);border-color:var(--success)}
+.check-box svg{width:12px;height:12px;color:#fff;opacity:0;transition:opacity .2s}
+.checklist-item.checked .check-box svg{opacity:1}
+.check-text{font-size:15px;color:var(--text);line-height:1.5;transition:all .3s}
+.checklist-actions{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.btn{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-outline{border:2px solid var(--border);color:var(--text-secondary)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ===== Celebration ===== */
+.celebration{display:none;text-align:center;padding:20px;animation:fadeIn .4s ease}
+.celebration.show{display:block}
+.celebration .msg{font-size:20px;font-weight:700;color:var(--success);margin-bottom:8px}
+.confetti{position:fixed;pointer-events:none;z-index:200;font-size:24px;animation:confettiFall 2s ease-out forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}

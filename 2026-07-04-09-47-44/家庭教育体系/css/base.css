@@ -1,0 +1,17 @@
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font);font-size:16px;line-height:1.75;color:var(--text);background:var(--bg);transition:background .35s,color .35s;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+ul,ol{list-style:none}
+
+/* ===== Layout ===== */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:72px 0}
+.section-header{text-align:center;margin-bottom:48px}
+.section-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--tag-bg);margin-bottom:16px}
+.section-icon svg{width:26px;height:26px;color:var(--accent)}
+.section-title{font-size:30px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px}
+.section-subtitle{font-size:15px;color:var(--text-secondary);max-width:500px;margin:0 auto}

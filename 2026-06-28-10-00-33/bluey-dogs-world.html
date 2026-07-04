@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>布鲁伊狗狗世界 · 交互式角色百科</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bluey-blue: #3DA5E0;
+    --bluey-blue-deep: #1E7BB8;
+    --bingo-orange: #F4A261;
+    --bingo-orange-deep: #E07A1F;
+    --sunny-yellow: #FFD93D;
+    --grass-green: #7BC950;
+    --soft-cream: #FFF8E7;
+    --warm-white: #FFFAF0;
+    --ink: #2D3142;
+    --ink-soft: #5A6072;
+  }
+  * { font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .font-baloo { font-family: 'Baloo 2', 'PingFang SC', sans-serif; }
+  body {
+    background: var(--soft-cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+  .cloud-bg {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(61,165,224,0.08) 0%, transparent 25%),
+      radial-gradient(circle at 90% 70%, rgba(244,162,97,0.08) 0%, transparent 25%),
+      radial-gradient(circle at 50% 50%, rgba(255,217,61,0.05) 0%, transparent 30%);
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--soft-cream); }
+  ::-webkit-scrollbar-thumb { background: var(--bluey-blue); border-radius: 10px; }
+
+  .dog-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+    cursor: pointer;
+  }
+  .dog-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 18px 40px -10px rgba(45,49,66,0.25);
+  }
+  .dog-card:hover .dog-avatar { transform: scale(1.08) rotate(3deg); }
+  .dog-avatar { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .breed-chip {
+    transition: all 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .breed-chip:hover { transform: translateY(-2px); }
+  .breed-chip.active {
+    background: var(--bluey-blue) !important;
+    color: white !important;
+    border-color: var(--bluey-blue) !important;
+    box-shadow: 0 6px 18px -4px rgba(61,165,224,0.5);
+  }
+
+  .modal-backdrop {
+    background: rgba(45,49,66,0.55);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease;
+  }
+  .modal-panel {
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .floating-cloud { animation: float 8s ease-in-out infinite; }
+  .floating-cloud.delay-1 { animation-delay: -2s; }
+  .floating-cloud.delay-2 { animation-delay: -4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-12px) translateX(8px); }
+  }
+
+  .family-node {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .family-node circle { transition: stroke 0.3s ease, stroke-width 0.3s ease, filter 0.3s ease; }
+  .family-node .ft-photo { transition: opacity 0.5s ease; }
+  .family-node:hover circle { stroke-width: 5; filter: drop-shadow(0 0 6px rgba(61,165,224,0.5)); }
+  .family-node.highlight circle { stroke: var(--sunny-yellow); stroke-width: 5; filter: drop-shadow(0 0 8px rgba(255,217,61,0.8)); }
+  .family-node.dimmed { opacity: 0.25; }
+  .family-node.dimmed .ft-photo { opacity: 0.25; }
+  .family-line { transition: all 0.3s ease; }
+  .family-line.highlight { stroke: var(--sunny-yellow); stroke-width: 4; }
+  .family-line.dimmed { opacity: 0.15; }
+
+  /* ========== 导航 Tab 切换 ========== */
+  .nav-tab { color: #5A6072; }
+  .nav-tab:hover { background: rgba(61,165,224,0.1); color: #1E7BB8; }
+  .nav-tab.active { color: white; font-weight: 700; }
+  .tab-section { display: none; }
+  .tab-section.active { display: block; animation: tabFadeIn 0.35s ease-out; }
+  @keyframes tabFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .bounce-soft { animation: bounceSoft 2s ease-in-out infinite; }
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .quiz-option {
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .quiz-option:hover { transform: translateX(6px); background: rgba(61,165,224,0.1); }
+  .quiz-option.correct { background: rgba(123,201,80,0.25); border-color: var(--grass-green) !important; }
+  .quiz-option.wrong { background: rgba(244,162,97,0.25); border-color: var(--bingo-orange) !important; animation: shake 0.4s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .result-avatar { animation: resultPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes resultPop {
+    from { transform: scale(0) rotate(-180deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .family-tree-wrapper { overflow-x: auto; }
+
+  /* ========== 角色动效系统 ========== */
+  .dog-svg { transform-origin: center bottom; transition: transform 0.3s ease; }
+
+  /* 卡片 hover 触发动效（默认静止，鼠标移上去狗狗活过来） */
+  .dog-card:hover .anim-bounce { animation: animBounce 0.7s ease-in-out infinite; }
+  .dog-card:hover .anim-sway   { animation: animSway 1.4s ease-in-out infinite; }
+  .dog-card:hover .anim-breathe{ animation: animBreathe 1.8s ease-in-out infinite; }
+  .dog-card:hover .anim-wiggle { animation: animWiggle 1.0s ease-in-out infinite; }
+
+  /* 详情 modal 大头像持续动效 */
+  .modal-avatar .anim-bounce { animation: animBounce 0.9s ease-in-out infinite; }
+  .modal-avatar .anim-sway   { animation: animSway 1.8s ease-in-out infinite; }
+  .modal-avatar .anim-breathe{ animation: animBreathe 2.4s ease-in-out infinite; }
+  .modal-avatar .anim-wiggle { animation: animWiggle 1.3s ease-in-out infinite; }
+
+  @keyframes animBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes animSway {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  @keyframes animBreathe {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  @keyframes animWiggle {
+    0%,100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-3px) rotate(-3deg); }
+    75% { transform: translateX(3px) rotate(3deg); }
+  }
+
+  /* 语音按钮 */
+  .speak-btn {
+    transition: all 0.2s ease;
+  }
+  .speak-btn:hover { transform: scale(1.08); }
+  .speak-btn.speaking { animation: speakPulse 0.8s ease-in-out infinite; }
+  @keyframes speakPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(61,165,224,0.5); }
+    50% { box-shadow: 0 0 0 10px rgba(61,165,224,0); }
+  }
+
+  /* 卡片入场错落动画 */
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .dog-card { animation: cardIn 0.5s ease-out backwards; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .story-card { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+
+  /* ========== 角色全身图容器 ========== */
+  .char-img-wrap {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%);
+  }
+  .char-img-wrap.modal-size { border-radius: 20px; }
+  .char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+    transform-origin: center bottom;
+  }
+  .char-img-wrap.loaded .char-img { display: block; }
+  .char-img-wrap.loaded .char-placeholder { display: none; }
+  .char-img-wrap.failed .char-img { display: none; }
+  .char-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE8D6 100%);
+    border: 2px dashed #F4A261;
+    border-radius: 14px;
+    text-align: center;
+    padding: 8px;
+  }
+  .char-placeholder code {
+    background: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    color: #1E7BB8;
+    font-weight: 700;
+    word-break: break-all;
+  }
+  /* 动效应用到图片容器 */
+  .char-img-wrap.anim-bounce { animation: animBounce 0.7s ease-in-out infinite; }
+  .char-img-wrap.anim-sway   { animation: animSway 1.4s ease-in-out infinite; }
+  .char-img-wrap.anim-breathe{ animation: animBreathe 1.8s ease-in-out infinite; }
+  .char-img-wrap.anim-wiggle { animation: animWiggle 1.0s ease-in-out infinite; }
+  /* 卡片 hover 触发；modal 持续 */
+  .dog-card .char-img-wrap { animation: none; }
+  .dog-card:hover .char-img-wrap.anim-bounce { animation: animBounce 0.7s ease-in-out infinite; }
+  .dog-card:hover .char-img-wrap.anim-sway   { animation: animSway 1.4s ease-in-out infinite; }
+  .dog-card:hover .char-img-wrap.anim-breathe{ animation: animBreathe 1.8s ease-in-out infinite; }
+  .dog-card:hover .char-img-wrap.anim-wiggle { animation: animWiggle 1.0s ease-in-out infinite; }
+  .modal-avatar .char-img-wrap.anim-bounce,
+  .modal-avatar .char-img-wrap.anim-sway,
+  .modal-avatar .char-img-wrap.anim-breathe,
+  .modal-avatar .char-img-wrap.anim-wiggle { animation-play-state: running; }
+  .result-avatar .char-img-wrap { animation: animBounce 0.9s ease-in-out infinite; }
+</style>
+</head>
+<body class="cloud-bg">
+
+<!-- 顶部导航 -->
+<nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-md shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <svg width="40" height="40" viewBox="0 0 60 60">
+        <ellipse cx="30" cy="34" rx="22" ry="18" fill="#3DA5E0"/>
+        <ellipse cx="30" cy="38" rx="14" ry="10" fill="#5BC0EB"/>
+        <circle cx="22" cy="28" r="3" fill="#2D3142"/>
+        <circle cx="38" cy="28" r="3" fill="#2D3142"/>
+        <circle cx="23" cy="27" r="1" fill="white"/>
+        <circle cx="39" cy="27" r="1" fill="white"/>
+        <ellipse cx="30" cy="35" rx="3" ry="2.5" fill="#2D3142"/>
+        <path d="M27 39 Q30 42 33 39" stroke="#2D3142" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M14 20 L20 28 L12 26 Z" fill="#3DA5E0"/>
+        <path d="M46 20 L40 28 L48 26 Z" fill="#3DA5E0"/>
+      </svg>
+      <span class="font-baloo font-bold text-xl text-[#2D3142]">布鲁伊狗狗世界</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm font-semibold overflow-x-auto scrollbar-hide" id="navTabs">
+      <a href="#" data-tab="home" class="nav-tab active px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#3DA5E0">🏠 首页</a>
+      <a href="#" data-tab="characters" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#3DA5E0">认识角色</a>
+      <a href="#" data-tab="family" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#3DA5E0">家族树</a>
+      <a href="#" data-tab="stories" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#1D9E75">故事课堂</a>
+      <a href="#" data-tab="breeds" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#3DA5E0">犬种百科</a>
+      <a href="#" data-tab="quiz-you" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#F4A261">你是哪只狗</a>
+      <a href="#" data-tab="quiz-trivia" class="nav-tab px-3 py-2 rounded-full transition whitespace-nowrap cursor-pointer" color="#F4A261">趣味问答</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero 区（首页） -->
+<header id="home" class="tab-section active relative overflow-hidden py-12 md:py-20">
+  <svg class="floating-cloud absolute top-10 left-[5%] opacity-70" width="120" height="60" viewBox="0 0 120 60">
+    <ellipse cx="40" cy="40" rx="35" ry="18" fill="white"/>
+    <ellipse cx="65" cy="32" rx="28" ry="22" fill="white"/>
+    <ellipse cx="85" cy="42" rx="25" ry="15" fill="white"/>
+  </svg>
+  <svg class="floating-cloud delay-1 absolute top-20 right-[8%] opacity-70" width="140" height="70" viewBox="0 0 140 70">
+    <ellipse cx="45" cy="45" rx="38" ry="20" fill="white"/>
+    <ellipse cx="75" cy="38" rx="32" ry="25" fill="white"/>
+    <ellipse cx="100" cy="48" rx="28" ry="18" fill="white"/>
+  </svg>
+  <svg class="floating-cloud delay-2 absolute bottom-10 left-[40%] opacity-50" width="100" height="50" viewBox="0 0 100 50">
+    <ellipse cx="35" cy="32" rx="30" ry="15" fill="white"/>
+    <ellipse cx="60" cy="25" rx="22" ry="18" fill="white"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center relative z-10">
+    <div>
+      <div class="inline-block bg-[#FFD93D] text-[#2D3142] font-baloo font-bold px-4 py-1.5 rounded-full text-sm mb-4 rotate-[-2deg] shadow">
+        🐾 澳洲超人气儿童动画
+      </div>
+      <h1 class="font-baloo font-extrabold text-5xl md:text-6xl leading-tight text-[#2D3142] mb-4">
+        来认识<br>
+        <span class="text-[#3DA5E0]">布鲁伊</span>和她的<br>
+        <span class="text-[#F4A261]">狗狗朋友们</span>
+      </h1>
+      <p class="text-lg text-[#5A6072] leading-relaxed mb-6">
+        布鲁伊（Bluey）是一只住在澳洲布里斯班的6岁蓝色澳洲牧牛犬小女孩。她和妹妹宾果、爸爸妈妈，还有一群可爱的狗狗朋友们，每天都在用想象力创造好玩的游戏。<br><br>
+        这里把动画里出现的<b>狗狗角色</b>和<b>真实犬种</b>一一对应起来——点点看看，每一只狗都来自哪个品种？有什么性格？来玩玩看吧！
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#" data-tab="characters" class="nav-jump bg-[#3DA5E0] hover:bg-[#1E7BB8] text-white font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:scale-105">
+          🐶 开始认识角色
+        </a>
+        <a href="#" data-tab="quiz-you" class="nav-jump bg-white hover:bg-[#FFF8E7] text-[#2D3142] font-bold px-6 py-3 rounded-full shadow-lg border-2 border-[#F4A261] transition transform hover:scale-105">
+          ✨ 测测你是哪只狗
+        </a>
+      </div>
+    </div>
+    <div class="relative flex justify-center">
+      <svg viewBox="0 0 400 340" class="w-full max-w-md drop-shadow-xl bounce-soft" id="heroDogs">
+        <defs>
+          <clipPath id="clip-hero-bandit"><circle cx="90" cy="160" r="40"/></clipPath>
+          <clipPath id="clip-hero-chilli"><circle cx="170" cy="180" r="37"/></clipPath>
+          <clipPath id="clip-hero-bluey"><circle cx="255" cy="155" r="44"/></clipPath>
+          <clipPath id="clip-hero-bingo"><circle cx="335" cy="185" r="36"/></clipPath>
+        </defs>
+        <!-- 草地阴影 -->
+        <ellipse cx="200" cy="310" rx="180" ry="18" fill="#7BC950" opacity="0.4"/>
+        <!-- 太阳 -->
+        <circle cx="360" cy="40" r="22" fill="#FFD93D"/>
+        <g stroke="#FFD93D" stroke-width="3" stroke-linecap="round">
+          <line x1="360" y1="5" x2="360" y2="15"/>
+          <line x1="360" y1="65" x2="360" y2="75"/>
+          <line x1="325" y1="40" x2="335" y2="40"/>
+          <line x1="385" y1="40" x2="395" y2="40"/>
+          <line x1="335" y1="15" x2="342" y2="22"/>
+          <line x1="385" y1="15" x2="378" y2="22"/>
+          <line x1="335" y1="65" x2="342" y2="58"/>
+          <line x1="385" y1="65" x2="378" y2="58"/>
+        </g>
+        <!-- Bandit 爸爸 -->
+        <circle cx="90" cy="160" r="43" fill="white" stroke="#3DA5E0" stroke-width="3"/>
+        <image class="hero-photo" data-id="bandit" href="" preserveAspectRatio="xMidYMin slice" clip-path="url(#clip-hero-bandit)" x="50" y="120" width="80" height="80" style="opacity:0"/>
+        <text x="90" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#2D3142">爸爸 Bandit</text>
+        <!-- Chilli 妈妈 -->
+        <circle cx="170" cy="180" r="40" fill="white" stroke="#F4A261" stroke-width="3"/>
+        <image class="hero-photo" data-id="chilli" href="" preserveAspectRatio="xMidYMin slice" clip-path="url(#clip-hero-chilli)" x="133" y="143" width="74" height="74" style="opacity:0"/>
+        <text x="170" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#2D3142">妈妈 Chilli</text>
+        <!-- Bluey 主角 -->
+        <circle cx="255" cy="155" r="47" fill="white" stroke="#3DA5E0" stroke-width="4"/>
+        <image class="hero-photo" data-id="bluey" href="" preserveAspectRatio="xMidYMin slice" clip-path="url(#clip-hero-bluey)" x="211" y="111" width="88" height="88" style="opacity:0"/>
+        <text x="255" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#2D3142">Bluey ★</text>
+        <!-- Bingo 妹妹 -->
+        <circle cx="335" cy="185" r="39" fill="white" stroke="#F4A261" stroke-width="3"/>
+        <image class="hero-photo" data-id="bingo" href="" preserveAspectRatio="xMidYMin slice" clip-path="url(#clip-hero-bingo)" x="299" y="149" width="72" height="72" style="opacity:0"/>
+        <text x="335" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#2D3142">妹妹 Bingo</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- 角色区 -->
+<section id="characters" class="tab-section py-16 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">认识狗狗角色们 🦴</h2>
+      <p class="text-lg text-[#5A6072]">点击下方犬种标签筛选，或点击卡片查看详细信息</p>
+    </div>
+
+    <!-- 图片放置提示 -->
+    <div class="max-w-4xl mx-auto mb-6 bg-gradient-to-r from-[#FFD93D]/20 to-[#F4A261]/15 border-l-4 border-[#F4A261] rounded-2xl p-4 reveal">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl flex-shrink-0">📸</div>
+        <div class="text-sm text-[#2D3142] leading-relaxed">
+          <b>让狗狗活过来！</b>把每个角色的<b>全身图</b>放进 <code class="bg-white px-1.5 py-0.5 rounded text-[#1E7BB8] font-mono text-xs">images/</code> 文件夹（文件名 = 角色ID，如 <code class="bg-white px-1.5 py-0.5 rounded text-[#1E7BB8] font-mono text-xs">bluey.jpg</code>），刷新网页即可显示。支持 jpg/png/webp。<br>
+          <span class="text-[#5A6072]">没放图片的角色会显示占位提示，告诉你该用什么文件名。详见 <code class="bg-white px-1 rounded text-[#1E7BB8] font-mono text-xs">images/README.md</code>。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-md mx-auto mb-6 reveal">
+      <div class="relative">
+        <input id="searchInput" type="text" placeholder="搜索角色名字或犬种..."
+          class="w-full px-5 py-3 pl-12 rounded-full border-2 border-[#3DA5E0]/30 focus:border-[#3DA5E0] focus:outline-none bg-white shadow-sm text-base">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DA5E0" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="breedChips" class="flex flex-wrap justify-center gap-2 mb-10 reveal"></div>
+
+    <div id="cardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"></div>
+    <div id="emptyState" class="hidden text-center py-12 text-[#5A6072]">
+      <div class="text-6xl mb-3">🔍</div>
+      <p class="text-lg">没找到符合条件的狗狗，换个筛选试试？</p>
+    </div>
+  </div>
+</section>
+
+<!-- 家族树区 -->
+<section id="family" class="tab-section py-16 px-4 bg-gradient-to-b from-[#FFF8E7] to-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">Heeler 家族关系树 🌳</h2>
+      <p class="text-lg text-[#5A6072]">点击任意一只狗，高亮显示 TA 的直系亲属</p>
+    </div>
+    <div class="bg-white rounded-3xl shadow-xl p-4 md:p-8 family-tree-wrapper reveal">
+      <svg id="familyTree" viewBox="0 0 1050 560" class="w-full" style="min-width: 700px;"></svg>
+    </div>
+    <div class="mt-4 text-center text-sm text-[#5A6072] bg-white/60 rounded-2xl py-3 px-4 max-w-2xl mx-auto">
+      💡 Heeler 一家都是 <b>澳洲牧牛犬（Australian Cattle Dog）</b>，蓝色被毛的叫「蓝跟趾」（Blue Heeler），红色被毛的叫「红跟趾」（Red Heeler）
+    </div>
+  </div>
+</section>
+
+<!-- 故事课堂区 -->
+<section id="stories" class="tab-section py-16 px-4 bg-gradient-to-b from-[#E1F5EE] to-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">布鲁伊故事课堂 📖</h2>
+      <p class="text-lg text-[#5A6072]">看动画，学成长 — 精选 12 个故事与引导启示</p>
+    </div>
+    <div id="storyListView">
+      <div id="storyChips" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+      <div id="storyGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+    <div id="storyReader" class="hidden"></div>
+  </div>
+</section>
+
+<!-- 犬种百科区 -->
+<section id="breeds" class="tab-section py-16 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">犬种百科小卡片 📚</h2>
+      <p class="text-lg text-[#5A6072]">动画里出现的真实犬种科普，点击展开看详情</p>
+    </div>
+    <div id="breedEncyclopedia" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<!-- 性格测试 -->
+<section id="quiz-you" class="tab-section py-16 px-4 bg-gradient-to-b from-[#FFD93D]/15 to-[#FFF8E7]">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">你是哪只狗？✨</h2>
+      <p class="text-lg text-[#5A6072]">回答几个小问题，看看你最像布鲁伊里的哪只狗狗</p>
+    </div>
+    <div id="personalityQuiz" class="bg-white rounded-3xl shadow-xl p-6 md:p-10 reveal"></div>
+  </div>
+</section>
+
+<!-- 趣味问答 -->
+<section id="quiz-trivia" class="tab-section py-16 px-4">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-8 reveal">
+      <h2 class="font-baloo font-extrabold text-4xl md:text-5xl text-[#2D3142] mb-3">趣味问答挑战 🎯</h2>
+      <p class="text-lg text-[#5A6072]">考考你对布鲁伊剧情和狗狗知识的了解，看看能答对几题</p>
+    </div>
+    <div id="triviaQuiz" class="bg-white rounded-3xl shadow-xl p-6 md:p-10 reveal"></div>
+  </div>
+</section>
+
+<!-- 底部 -->
+<footer class="bg-[#2D3142] text-white py-10 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="flex justify-center mb-4">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <ellipse cx="30" cy="34" rx="22" ry="18" fill="#3DA5E0"/>
+        <ellipse cx="30" cy="38" rx="14" ry="10" fill="#5BC0EB"/>
+        <circle cx="22" cy="28" r="3" fill="white"/><circle cx="38" cy="28" r="3" fill="white"/>
+        <ellipse cx="30" cy="35" rx="3" ry="2.5" fill="white"/>
+        <path d="M27 39 Q30 42 33 39" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M14 20 L20 28 L12 26 Z" fill="#3DA5E0"/>
+        <path d="M46 20 L40 28 L48 26 Z" fill="#3DA5E0"/>
+      </svg>
+    </div>
+    <p class="font-baloo text-xl font-bold mb-2">布鲁伊狗狗世界 · 交互式角色百科</p>
+    <p class="text-sm text-white/70 mb-4">用爱心整理，献给所有喜欢布鲁伊的小朋友和大朋友 🐾</p>
+    <p class="text-xs text-white/50">本页面为粉丝向科普作品，角色形象版权归原作方所有。犬种信息仅供参考。</p>
+  </div>
+</footer>
+
+<!-- 详情Modal -->
+<div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+  <div class="modal-panel bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+    <button id="closeModal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-[#F4A261] hover:text-white text-[#2D3142] flex items-center justify-center shadow transition">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ====================== 数据 ======================
+const breeds = [
+  { id:"acd", name:"Australian Cattle Dog", nameCn:"澳洲牧牛犬", origin:"澳大利亚", size:"中型", weight:"15-22 kg", lifespan:"12-16年",
+    personality:["聪明","忠诚","精力充沛","倔强"],
+    appearance:"体格紧凑结实，常见蓝色或红色带斑点的「跟趾」被毛，立耳，警觉神情",
+    funFact:"澳洲牧牛犬又叫「蓝跟趾」或「红跟趾」，是澳洲牛仔驱赶牛群的得力助手，能耐高温、跑整天不累。Heeler 一家都是这个品种。",
+    color:"#3DA5E0", emoji:"🐂" },
+  { id:"dalmatian", name:"Dalmatian", nameCn:"斑点狗", origin:"克罗地亚", size:"大型", weight:"20-32 kg", lifespan:"10-13年",
+    personality:["活泼","聪明","友善","好动"],
+    appearance:"白色短毛上散布黑色或棕色斑点，斑点从出生起就有，会随年龄变多",
+    funFact:"斑点狗历史上常跟着马车跑，是著名的「消防犬」。电影《101忠狗》让它家喻户晓。",
+    color:"#2D3142", emoji:"⚪" },
+  { id:"bordercollie", name:"Border Collie", nameCn:"边境牧羊犬", origin:"英国/苏格兰边境", size:"中型", weight:"14-22 kg", lifespan:"12-15年",
+    personality:["极聪明","精力旺盛","服从性高","敏感"],
+    appearance:"多为黑白双色长毛，眼神专注有「牧羊眼」，体态优雅敏捷",
+    funFact:"边境牧羊犬被公认为智商第一的犬种，能记住上百个词汇和指令。Mackenzie 来自新西兰，那里也是这品种的大本营。",
+    color:"#2D3142", emoji:"🧠" },
+  { id:"poodle", name:"Poodle", nameCn:"贵宾犬", origin:"德国/法国", size:"多体型", weight:"2-30 kg", lifespan:"12-15年",
+    personality:["聪明","优雅","活泼","亲人"],
+    appearance:"卷曲低敏被毛，毛色丰富，常修剪成各种造型",
+    funFact:"贵宾犬原本是水猎犬，那种花哨的造型其实是为了在水里保护关节和心脏同时方便游泳。智商排名第二。",
+    color:"#E91E8C", emoji:"💇" },
+  { id:"dachshund", name:"Dachshund", nameCn:"腊肠犬", origin:"德国", size:"小型", weight:"7-14 kg", lifespan:"12-16年",
+    personality:["勇敢","好奇","倔强","爱叫"],
+    appearance:"身体长、腿短，像一根小香肠，有长毛/短毛/刚毛三种",
+    funFact:"腊肠犬原本是培育来钻进獾洞抓獾的，Dachshund 德语意思就是「獾狗」。腿短是它的战斗装备！",
+    color:"#8B4513", emoji:"🌭" },
+  { id:"bulldog", name:"Bulldog", nameCn:"英国斗牛犬", origin:"英国", size:"中型", weight:"18-25 kg", lifespan:"8-10年",
+    personality:["温和","固执","勇敢","爱睡"],
+    appearance:"扁脸、皱褶、宽肩、短腿，体格壮实，表情愁苦却可爱",
+    funFact:"斗牛犬最早真的用于斗牛运动（现已禁止）。它是英国的国家犬种象征，丘吉尔就常被比作斗牛犬。",
+    color:"#A0522D", emoji:"😐" },
+  { id:"kelpie", name:"Australian Kelpie", nameCn:"澳洲卡尔比犬", origin:"澳大利亚", size:"中型", weight:"14-20 kg", lifespan:"10-14年",
+    personality:["工作狂","聪明","耐力强","忠诚"],
+    appearance:"立耳、中等体型、被毛紧实，常见黑色、棕色或红棕色",
+    funFact:"卡尔比犬是澳洲牧场的「工作机器」，一只狗能管几千只羊，能在羊背上跑！Rusty 家是军人家庭，这种狗的纪律性也极强。",
+    color:"#3B2F2F", emoji:"🐑" },
+  { id:"afghan", name:"Afghan Hound", nameCn:"阿富汗猎犬", origin:"阿富汗", size:"大型", weight:"23-27 kg", lifespan:"12-14年",
+    personality:["优雅","独立","敏捷","高冷"],
+    appearance:"长而丝滑的被毛如瀑布，长脸高挑，气质高贵",
+    funFact:"阿富汗猎犬是地球上最古老的犬种之一，原本在阿富汗山区追猎羚羊，奔跑速度极快。",
+    color:"#D4A574", emoji:"💃" },
+  { id:"italian greyhound", name:"Italian Greyhound", nameCn:"意大利灵缇", origin:"地中海沿岸", size:"小型", weight:"3-6 kg", lifespan:"14-15年",
+    personality:["温柔","敏捷","爱撒娇","怕冷"],
+    appearance:"纤细优雅的小型灵缇，长腿细腰，跑起来飞快",
+    funFact:"意大利灵缇是欧洲贵族的「沙发犬」，几百年前的油画里常能看到它的身影。它怕冷，冬天要穿衣服。",
+    color:"#C0C0C0", emoji:"🏃" },
+  { id:"aussie", name:"Australian Shepherd", nameCn:"澳洲牧羊犬", origin:"美国（源自西班牙巴斯克地区）", size:"中型", weight:"16-32 kg", lifespan:"12-15年",
+    personality:["聪明","活跃","粘人","爱工作"],
+    appearance:"中等长毛，毛色丰富，常见陨石色，常有断尾或天然短尾",
+    funFact:"名字叫「澳洲」牧羊犬，其实是在美国培育定型的！它智商高、爱学习，Calypso 当老师再合适不过。",
+    color:"#5BC0EB", emoji:"🎓" },
+  { id:"picard", name:"Berger Picard", nameCn:"皮卡第牧羊犬", origin:"法国皮卡第", size:"中型", weight:"23-32 kg", lifespan:"12-13年",
+    personality:["机警","倔强","忠诚","活泼"],
+    appearance:"粗硬的中长毛，立耳，眉毛和胡子浓密，眼神机灵",
+    funFact:"皮卡第牧羊犬是法国最古老的牧羊犬之一，数量稀少。电影《Because of Winn-Dixie》里的狗就是这个品种。",
+    color:"#6B5D4F", emoji:"🇫🇷" },
+  { id:"pug", name:"Pug", nameCn:"哈巴狗/八哥犬", origin:"中国", size:"小型", weight:"6-8 kg", lifespan:"12-15年",
+    personality:["温顺","爱玩","粘人","打呼噜"],
+    appearance:"扁脸大眼睛，皱褶脸，卷尾巴，毛色金黄或黑",
+    funFact:"哈巴狗起源于中国，是明朝宫廷的爱犬，后来经荷兰传入欧洲。它的脸扁到睡觉会打呼噜。",
+    color:"#D4A574", emoji:"😴" },
+  { id:"pomeranian", name:"Pomeranian", nameCn:"博美犬", origin:"德国/波兰波美拉尼亚", size:"超小型", weight:"1.5-3 kg", lifespan:"12-16年",
+    personality:["活泼","警觉","爱叫","自信"],
+    appearance:"毛茸茸的圆球，双层被毛蓬松，狐狸脸，尾巴卷在背上",
+    funFact:"博美是北方雪橇犬的后代，被一代代缩小成了「小毛球」。它觉得自己是大型犬，敢跟大狗叫板！",
+    color:"#FF8C00", emoji:"🐾" },
+  { id:"gsd", name:"German Shepherd", nameCn:"德国牧羊犬", origin:"德国", size:"大型", weight:"22-40 kg", lifespan:"9-13年",
+    personality:["聪明","忠诚","勇敢","服从"],
+    appearance:"体格匀称有力，多为黑棕色或全黑，立耳眼神坚定",
+    funFact:"德牧是工作犬中的全能选手，从警犬、导盲犬到搜救犬都能胜任。电影《灵犬莱西》之外，它就是最常上镜的工作犬。",
+    color:"#3B2F2F", emoji:"👮" },
+  { id:"labrador", name:"Labrador Retriever", nameCn:"拉布拉多寻回犬", origin:"加拿大纽芬兰", size:"大型", weight:"25-36 kg", lifespan:"10-12年",
+    personality:["友善","温顺","贪吃","聪明"],
+    appearance:"短毛厚实，黄色/巧克力色/黑色三种，水獭尾，眼神温柔",
+    funFact:"拉布拉多连续多年是全球饲养量第一的犬种。它原本帮渔民跳下冰冷海水里捡鱼，所以天生爱水、嘴软不咬东西。",
+    color:"#D4A574", emoji:"🎣" },
+  { id:"chowchow", name:"Chow Chow", nameCn:"松狮犬", origin:"中国", size:"中型", weight:"20-32 kg", lifespan:"9-12年",
+    personality:["独立","高贵","忠诚","高冷"],
+    appearance:"蓬松狮子般鬃毛，蓝紫舌头，皱褶愁眉，卷尾贴背",
+    funFact:"松狮是少数有蓝紫色舌头的犬种！它在中国已有两千多年历史，是皇家猎犬。看似高冷，其实认主后很专一。",
+    color:"#8B4513", emoji:"🦁" },
+  { id:"cavalier", name:"Cavalier King Charles Spaniel", nameCn:"骑士查理王猎犬", origin:"英国", size:"小型", weight:"5-8 kg", lifespan:"12-15年",
+    personality:["温柔","亲人","友善","爱撒娇"],
+    appearance:"大眼睛长耳朵，丝滑波浪被毛，表情甜美，常见黑棕/红白/三色",
+    funFact:"以英国国王查理二世命名，他是出了名的爱狗达人，出门都要带一堆小猎犬。这个犬种是天生的「膝上犬」，最适合抱抱。",
+    color:"#E8A87C", emoji:"👑" },
+  { id:"collie", name:"Rough Collie", nameCn:"粗毛柯利犬", origin:"苏格兰", size:"大型", weight:"20-34 kg", lifespan:"12-14年",
+    personality:["温柔","忠诚","聪明","敏感"],
+    appearance:"长毛飘逸，尖嘴立耳半折，常见貂色/三色/蓝陨石色，气质优雅",
+    funFact:"电影《灵犬莱西》的主角就是粗毛柯利犬！它聪明到能记住回家的路线，温柔到能和小孩子成为最好朋友。",
+    color:"#C4956A", emoji:"🎬" },
+  { id:"sharpei", name:"Shar-Pei", nameCn:"沙皮犬", origin:"中国广东", size:"中型", weight:"18-25 kg", lifespan:"8-10年",
+    personality:["独立","冷静","忠诚","固执"],
+    appearance:"全身皱褶皮肤，蓝黑舌头，河马嘴，小三角耳，尾巴卷贴臀部",
+    funFact:"沙皮犬是世界最古老犬种之一，皱褶是专门培育出来的——古代中国用它们斗狗，多余皮肤让对手咬不紧。现在它是皱巴巴的萌物。",
+    color:"#D2B48C", emoji:"🐕" },
+  { id:"beagle", name:"Beagle", nameCn:"比格犬", origin:"英国", size:"小型-中型", weight:"9-11 kg", lifespan:"12-15年",
+    personality:["好奇","活泼","友善","爱叫"],
+    appearance:"大垂耳，短毛三色（黑棕白），眼神温柔，鼻子超灵",
+    funFact:"比格犬的嗅觉在犬界排名前三，是机场违禁品检测犬的首选。它爱叫是出了名的——声音像唱歌，邻居可能不太喜欢。",
+    color:"#E5B887", emoji:"👃" },
+  { id:"goldenretriever", name:"Golden Retriever", nameCn:"金毛寻回犬", origin:"苏格兰", size:"大型", weight:"25-34 kg", lifespan:"10-12年",
+    personality:["温顺","聪明","忠诚","爱玩水"],
+    appearance:"金色波浪长毛，温柔大眼，水獭尾，永远微笑的表情",
+    funFact:"金毛连续多年蝉联「最受欢迎家庭犬」前三。它天生爱捡东西回来（寻回犬本能），丢球它百捡不腻，是孩子的最佳玩伴。",
+    color:"#E6B84F", emoji:"🦮" },
+  { id:"dingo", name:"Dingo", nameCn:"澳洲野犬", origin:"澳大利亚", size:"中型", weight:"13-20 kg", lifespan:"10-14年",
+    personality:["独立","聪明","机警","野性"],
+    appearance:"姜黄色短毛，立耳，体型像中型犬但更原始，眼神警觉，尾巴蓬松下垂",
+    funFact:"澳洲野犬是地球上最古老的犬种之一，被认为是家犬回归野生后的后代。它们不会像普通狗一样吠叫，只会嚎叫——在 Bluey 的世界里，Alfie 就是这个独特品种。",
+    color:"#C8923A", emoji:"🐺" },
+  { id:"foxhound", name:"American Foxhound", nameCn:"美国猎狐犬", origin:"美国", size:"中大型", weight:"20-30 kg", lifespan:"10-13年",
+    personality:["温和","友善","精力旺盛","爱群居"],
+    appearance:"中大型猎犬，短毛三色或双色，大垂耳，体型修长健美，跑起来飞快",
+    funFact:"美国猎狐犬是乔治·华盛顿参与培育的品种，专门用于猎狐。它们叫声洪亮、跑得飞快，是天生的运动健将。Captain 就是这个帅气品种。",
+    color:"#B8860B", emoji:"🦊" },
+  { id:"maltese", name:"Maltese", nameCn:"马尔济斯犬", origin:"地中海/马耳他", size:"超小型", weight:"2-4 kg", lifespan:"12-15年",
+    personality:["温柔","活泼","勇敢","粘人"],
+    appearance:"纯白丝状长毛，黑色圆眼，体型娇小，像一团行走的白云",
+    funFact:"马尔济斯是世界上最古老的玩赏犬之一，已有两千多年历史。古罗马贵族的「膝上犬」，专门用来陪伴主人。Lila 就是这个温柔的小品种。",
+    color:"#FFFFFF", emoji:"🐩" },
+  { id:"jackrussell", name:"Jack Russell Terrier", nameCn:"杰克罗素梗", origin:"英国", size:"小型", weight:"5-7 kg", lifespan:"13-16年",
+    personality:["精力旺盛","聪明","勇敢","倔强"],
+    appearance:"白色为主带棕黑斑块，短毛或粗毛，小体格大能量，眼神机灵",
+    funFact:"杰克罗素梗是牧师杰克·罗素培育的工作梗犬，虽然个子小但能量惊人，跳跃力超强，被称为「小钢炮」。Lulu 就是这个不服输的小品种。",
+    color:"#F5F5DC", emoji:"⚡" },
+  { id:"irishwolfhound", name:"Irish Wolfhound", nameCn:"爱尔兰猎狼犬", origin:"爱尔兰", size:"超大型", weight:"40-55 kg", lifespan:"6-8年",
+    personality:["温和","沉稳","忠诚","安静"],
+    appearance:"世界上最高的犬种之一，粗硬灰毛，体型巨大但性格温柔，站起来比成年人还高",
+    funFact:"爱尔兰猎狼犬是地球上最高的狗之一，肩高可达 90cm！别看它体型巨大，性格却像绵羊一样温柔，是真正的「温柔巨人」。Maynard 就是这个品种。",
+    color:"#8B8682", emoji:"🦮" },
+  { id:"englishsetter", name:"English Setter", nameCn:"英国塞特犬", origin:"英国", size:"大型", weight:"20-36 kg", lifespan:"10-12年",
+    personality:["温和","友善","活泼","爱玩"],
+    appearance:"长毛带斑点（Belton 花纹），优雅修长，大垂耳，眼神温柔",
+    funFact:"英国塞特犬是最古老的猎犬品种之一，以其独特的「Belton」花纹闻名——毛发上散布着细碎的色点，像撒了胡椒一样好看。Mia 就是这个优雅品种。",
+    color:"#C4A882", emoji:"🎨" }
+];
+
+const characters = [
+  { id:"bluey", name:"Bluey", nameCn:"布鲁伊", breedId:"acd", age:"6-7岁", gender:"女", color:"blue", isHeeler:true,
+    relation:"主角，Bandit 和 Chilli 的大女儿，Bingo 的姐姐",
+    personality:["想象力丰富","爱玩","有领导力","好奇心强","偶尔任性"],
+    likes:"发明各种游戏、和爸爸玩、当「老板」、编故事",
+    episode:"《保龄球》《露营》《家政服务》里她都展现了惊人的想象力和领导力",
+    familyRole:"大女儿", family:{ parents:["bandit","chilli"], siblings:["bingo"], grandparents:["bob","nana"] } },
+  { id:"bingo", name:"Bingo", nameCn:"宾果", breedId:"acd", age:"4-5岁", gender:"女", color:"red", isHeeler:true,
+    relation:"Bluey 的妹妹，Bandit 和 Chilli 的小女儿",
+    personality:["温柔","敏感","有创造力","爱想象","偶尔自我怀疑"],
+    likes:"和姐姐玩、画画、跳舞、照顾小动物",
+    episode:"《心跳》一集中她学会感受自己的心跳；《跳舞机》里坚持要赢得奖励",
+    familyRole:"小女儿", family:{ parents:["bandit","chilli"], siblings:["bluey"], grandparents:["bob","nana"] } },
+  { id:"bandit", name:"Bandit", nameCn:"班迪特", breedId:"acd", age:"成年", gender:"男", color:"blue", isHeeler:true,
+    relation:"Bluey 和 Bingo 的爸爸，考古学家",
+    personality:["爱玩","有耐心","搞笑","偶尔想偷懒","超爱孩子"],
+    likes:"和孩子玩角色扮演、看足球、被孩子「折磨」也乐在其中",
+    episode:"《睡懒觉》《保龄球》《疲惫》里展现了又懒又宠的爸爸形象，被无数家长共鸣",
+    familyRole:"爸爸", family:{ parents:["bob","nana"], siblings:["rad","stripe"], spouse:"chilli", children:["bluey","bingo"] } },
+  { id:"chilli", name:"Chilli", nameCn:"奇莉", breedId:"acd", age:"成年", gender:"女", color:"red", isHeeler:true,
+    relation:"Bluey 和 Bingo 的妈妈，机场安检员",
+    personality:["温柔","智慧","有原则","偶尔严格","很有耐心"],
+    likes:"陪孩子、散步、和 Bandit 斗嘴、回忆自己童年",
+    episode:"《育儿班》里分享妈妈的疲惫；《婴儿》里回忆 Bluey 小时候的难带时光",
+    familyRole:"妈妈", family:{ spouse:"bandit", children:["bluey","bingo"], parents:["mort","chris"], siblings:["brandy"] } },
+  { id:"muffin", name:"Muffin", nameCn:"玛芬", breedId:"acd", age:"3岁", gender:"女", color:"blue", isHeeler:true,
+    relation:"Bluey 的堂姐，Stripe 和 Trixie 的大女儿",
+    personality:["活泼","任性","爱闹","很有主见","偶尔小恶魔"],
+    likes:"当「老板」、抢东西、说「我要我要」、被宠着",
+    episode:"《睡袋》《表姐来了》里展现出三岁孩子的任性可爱，「我要我的东西」成经典台词",
+    familyRole:"堂姐", family:{ parents:["stripe","trixie"], siblings:["socks"], grandparents:["bob","nana"] } },
+  { id:"socks", name:"Socks", nameCn:"袜子", breedId:"acd", age:"学步儿", gender:"女", color:"blue", isHeeler:true,
+    relation:"Bluey 的堂妹，Stripe 和 Trixie 的小女儿，Muffin 的妹妹",
+    personality:["可爱","还不会说话","爱爬","喜欢模仿"],
+    likes:"学走路、咬东西、跟着姐姐",
+    episode:"《圣诞泳》里她终于学会走路；《睡袋》里懵懂可爱",
+    familyRole:"堂妹", family:{ parents:["stripe","trixie"], siblings:["muffin"], grandparents:["bob","nana"] } },
+  { id:"stripe", name:"Stripe", nameCn:"斯特赖普", breedId:"acd", age:"成年", gender:"男", color:"blue", isHeeler:true,
+    relation:"Bandit 的弟弟，Muffin 和 Socks 的爸爸",
+    personality:["随和","爱玩","有点不靠谱","疼孩子"],
+    likes:"和哥哥斗嘴、带孩子玩闹",
+    episode:"《堂姐妹来了》里和 Bandit 一起被孩子们折腾",
+    familyRole:"叔叔", family:{ parents:["bob","nana"], siblings:["bandit","rad"], spouse:"trixie", children:["muffin","socks"] } },
+  { id:"trixie", name:"Trixie", nameCn:"特里克西", breedId:"acd", age:"成年", gender:"女", color:"red", isHeeler:true,
+    relation:"Stripe 的妻子，Muffin 和 Socks 的妈妈",
+    personality:["能干","严格","有主见","护犊子"],
+    likes:"管教 Muffin、和 Chilli 聊天",
+    episode:"《堂姐妹来了》里展现两个家庭不同的育儿风格",
+    familyRole:"婶婶", family:{ spouse:"stripe", children:["muffin","socks"] } },
+  { id:"rad", name:"Rad", nameCn:"拉德", breedId:"acd", age:"成年", gender:"男", color:"blue", isHeeler:true,
+    relation:"Bandit 的大哥，Bluey 的伯父，冲浪爱好者",
+    personality:["潇洒","爱自由","浪漫","有点孩子气"],
+    likes:"冲浪、旅行、和 Frisky 谈恋爱",
+    episode:"《婚礼》一集中他和 Frisky 举办婚礼，是孩子心中的浪漫大事件",
+    familyRole:"伯父", family:{ parents:["bob","nana"], siblings:["bandit","stripe"], spouse:"frisky" } },
+  { id:"frisky", name:"Frisky", nameCn:"弗里斯基", breedId:"acd", age:"成年", gender:"女", color:"red", isHeeler:true,
+    relation:"Rad 的妻子，Bluey 的伯母，Chilli 的好友",
+    personality:["温柔","浪漫","有故事感","洒脱"],
+    likes:"和 Chilli 叙旧、和 Rad 在海边",
+    episode:"《婚礼》中她和 Rad 结婚；她也是 Chilli 年轻时的好朋友",
+    familyRole:"伯母", family:{ spouse:"rad" } },
+  { id:"nana", name:"Nana", nameCn:"奶奶", breedId:"acd", age:"老年", gender:"女", color:"blue", isHeeler:true,
+    relation:"Bandit、Stripe、Rad 的妈妈，孩子们的奶奶",
+    personality:["慈祥","智慧","有点唠叨","疼孙辈"],
+    likes:"照顾孙辈、家庭聚会、做点心",
+    episode:"《奶奶来了》一集展现三代关系；她是 Heeler 家的女家长",
+    familyRole:"奶奶", family:{ spouse:"bob", children:["rad","bandit","stripe"] } },
+  { id:"bob", name:"Bob", nameCn:"爷爷", breedId:"acd", age:"老年", gender:"男", color:"blue", isHeeler:true,
+    relation:"Bandit、Stripe、Rad 的爸爸，孩子们的爷爷",
+    personality:["沉稳","少言","爱钓鱼","偶尔糊涂"],
+    likes:"钓鱼、和孙辈安静相处",
+    episode:"《圣诞泳》等家庭聚会里出现，是 Heeler 家的男家长",
+    familyRole:"爷爷", family:{ spouse:"nana", children:["rad","bandit","stripe"] } },
+
+  { id:"chloe", name:"Chloe", nameCn:"克洛伊", breedId:"dalmatian", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班好朋友，斑点狗",
+    personality:["友善","爱玩","随和","有创意"],
+    likes:"和 Bluey 玩游戏、户外活动",
+    episode:"《直升机》《保龄球》中和 Bluey 一起玩，是 Bluey 最好的朋友之一" },
+  { id:"mackenzie", name:"Mackenzie", nameCn:"麦肯齐", breedId:"bordercollie", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，来自新西兰的边境牧羊犬",
+    personality:["聪明","有点害羞","忠诚","想象力丰富"],
+    likes:"和 Bluey 玩、说新西兰口音的「fish and chips」",
+    episode:"《商店》《露营》等剧集中是 Bluey 的好友，常一起玩角色扮演" },
+  { id:"coco", name:"Coco", nameCn:"可可", breedId:"poodle", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班同学，粉色贵宾犬",
+    personality:["活泼","爱漂亮","有点急躁","热心"],
+    likes:"玩过家家、追求完美",
+    episode:"在班级里常出现，是 Bluey 的好朋友之一" },
+  { id:"snickers", name:"Snickers", nameCn:"斯尼克", breedId:"dachshund", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，腊肠犬",
+    personality:["聪明","爱科学","踏实","有点小大人"],
+    likes:"研究科学、讲知识、玩「实验」游戏",
+    episode:"《直升机》里因为腿短上不了直升机；《学校》一集里展现科学脑" },
+  { id:"winton", name:"Winton", nameCn:"温顿", breedId:"bulldog", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，英国斗牛犬",
+    personality:["憨厚","慢热","踏实","爱玩但跑不快"],
+    likes:"慢慢玩、和同学凑一起",
+    episode:"班级常驻角色之一，体型敦实，跑得慢但很有存在感" },
+  { id:"rusty", name:"Rusty", nameCn:"罗思琪", breedId:"kelpie", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，军人家庭的澳洲卡尔比犬",
+    personality:["懂事","纪律性强","热心","爱运动"],
+    likes:"玩打仗游戏、运动、照顾弟弟",
+    episode:"《军队》一集专门讲他的军人家庭背景；他是班里最懂事的孩子之一" },
+  { id:"indy", name:"Indy", nameCn:"印第", breedId:"afghan", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班同学，阿富汗猎犬",
+    personality:["优雅","温柔","有耐心","爱想象"],
+    likes:"慢慢玩、跳优雅的舞",
+    episode:"班级里优雅的代表，长毛飘飘" },
+  { id:"pretzel", name:"Pretzel", nameCn:"普雷泽", breedId:"italian greyhound", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，意大利灵缇",
+    personality:["安静","温柔","跑得快","有点胆小"],
+    likes:"安静地观察、偶尔短跑",
+    episode:"班里最小的同学之一，纤细安静" },
+  { id:"calypso", name:"Calypso", nameCn:"卡吕普索", breedId:"aussie", age:"成年", gender:"女",
+    relation:"Bluey 班级的老师，澳洲牧羊犬",
+    personality:["温柔","智慧","有耐心","善于引导"],
+    likes:"讲故事、引导孩子解决问题",
+    episode:"《学校》《老师》等剧集里她是孩子们的良师，温柔而智慧" },
+  { id:"jeanluc", name:"Jean-Luc", nameCn:"让-吕克", breedId:"picard", age:"6-7岁", gender:"男",
+    relation:"Bluey 露营时认识的法国裔加拿大朋友，皮卡第牧羊犬",
+    personality:["好奇","勇敢","语言不通也玩得来"],
+    likes:"和 Bluey 一起露营、抓「野猪」",
+    episode:"《露营》是动画封神一集，Bluey 和 Jean-Luc 语言不通却成为朋友，多年后重逢" },
+  { id:"buddy", name:"Buddy", nameCn:"巴迪", breedId:"pug", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，哈巴狗",
+    personality:["憨厚","爱玩","慢半拍","可爱"],
+    likes:"慢慢玩、跟着大家",
+    episode:"班级里可爱的扁脸小狗，常出现" },
+  { id:"pompom", name:"Pom Pom", nameCn:"蓬蓬", breedId:"pomeranian", age:"4-5岁", gender:"女",
+    relation:"Bingo 幼儿园的朋友，博美犬",
+    personality:["毛茸茸","活泼","自信","嗓门大"],
+    likes:"和 Bingo 玩、被夸可爱",
+    episode:"幼儿园里的小毛球，可爱到爆" },
+  { id:"zara", name:"Zara", nameCn:"扎拉", breedId:"gsd", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班同学，德国牧羊犬",
+    personality:["聪明","勇敢","有担当","爱运动"],
+    likes:"玩团队游戏、当小领导",
+    episode:"班级里聪明能干的代表" },
+
+  { id:"pat", name:"Pat", nameCn:"帕特", breedId:"labrador", age:"成年", gender:"男",
+    relation:"Heeler 家的邻居，拉布拉多，Judo 的爸爸",
+    personality:["随和","爱聊天","热心","偶尔冒失"],
+    likes:"和 Bandit 聊天、做邻居活动",
+    episode:"《邻居》《保龄球》等里出现，是 Heeler 家的好邻居" },
+  { id:"judo", name:"Judo", nameCn:"朱迪", breedId:"chowchow", age:"6-7岁", gender:"女",
+    relation:"Pat 的女儿，Bluey 的邻居朋友，松狮犬",
+    personality:["独立","有点高冷","其实很暖","有个性"],
+    likes:"自己玩、和 Bluey 偶尔凑一起",
+    episode:"邻居家的女儿，毛茸茸的松狮" },
+
+  // --- THE KIDS 新增角色（从合集图识别）---
+  { id:"honey", name:"Honey", nameCn:"甜心", breedId:"poodle", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班同学，戴眼镜的奶油色贵宾犬",
+    personality:["文静","爱思考","细心","温和"],
+    likes:"读书、安静地玩、观察事物",
+    episode:"班级里戴眼镜的乖巧女孩，总是很温柔" },
+  { id:"lucky", name:"Lucky", nameCn:"拉奇", breedId:"acd", age:"6-7岁", gender:"男", color:"blue",
+    relation:"Bluey 的同班同学，深蓝色澳洲牧牛犬",
+    personality:["随和","乐观","爱凑热闹","好说话"],
+    likes:"和大家一起玩、凑热闹",
+    episode:"THE KIDS 合集中的深蓝色小狗，性格开朗" },
+  { id:"jack", name:"Jack", nameCn:"杰克", breedId:"labrador", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，黄色拉布拉多犬",
+    personality:["阳光","热情","爱运动","直率"],
+    likes:"运动、交朋友、帮助别人",
+    episode:"THE KIDS 合集中的黄色小狗，抱着红心" },
+  { id:"rupert", name:"Rupert", nameCn:"鲁伯特", breedId:"gsd", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，德国牧羊犬混血",
+    personality:["忠诚","可靠","有责任感","有点严肃"],
+    likes:"守护朋友、遵守规则、玩组织游戏",
+    episode:"THE KIDS 合集中的棕色大狗，看起来像小队长" },
+  { id:"juniper", name:"Juniper", nameCn:"朱尼帕", breedId:"pomeranian", age:"5-6岁", gender:"女",
+    relation:"Bluey 学校的朋友，紫色博美犬",
+    personality:["活泼","自信","嗓门大","爱表现"],
+    likes:"吸引注意力、打扮漂亮、和 Bingo 玩",
+    episode:"THE KIDS 合集中的紫色彩球小狗" },
+  { id:"missy", name:"Missy", nameCn:"米西", breedId:"bordercollie", age:"6-7岁", gender:"女",
+    relation:"Bluey 的同班同学，棕白色边境牧羊犬混血",
+    personality:["友善","温顺","爱笑","随和"],
+    likes:"和大家相处、分享玩具、被夸奖",
+    episode:"THE KIDS 合集中的棕白小狗，总是笑眯眯" },
+
+  // --- 扩展角色：更多布鲁伊世界里的狗狗 ---
+  { id:"bentley", name:"Bentley", nameCn:"宾利", breedId:"pug", age:"4-5岁", gender:"男",
+    relation:"Bluey 学校的朋友，哈巴狗，和 Buddy 长得很像",
+    personality:["憨厚","可爱","慢悠悠","爱笑"],
+    likes:"跟着大家、慢慢走、吃零食",
+    episode:"学校里另一只扁脸小哈巴，和 Buddy 经常一起出现" },
+  { id:"terriers", name:"The Terriers", nameCn:"泰利耶兄弟", breedId:"sharpei", age:"6-7岁", gender:"男",
+    relation:"Bluey 的同班同学，两只灰色的梗犬/沙皮混血兄弟",
+    personality:["形影不离","爱搭档","调皮","默契十足"],
+    likes:"一起捣蛋、双人组合玩游戏、模仿对方",
+    episode:"班里总是成对出现的灰色兄弟，干什么都要一起，是班里的搞笑担当" },
+  { id:"mort", name:"Mort", nameCn:"莫特", breedId:"acd", age:"老年", gender:"男", color:"red", isHeeler:true,
+    relation:"Chilli 的爸爸，Bluey 和 Bingo 的外公（姥爷）",
+    personality:["幽默","慈祥","爱讲老故事","有点倔"],
+    likes:"给外孙女讲故事、回忆年轻时的冒险、钓鱼",
+    episode:"《外公》一集出现，是 Chilli 娘家的父亲，也是 Bandit 的岳父。他是红跟趾，Chilli 的红色毛色遗传自他",
+    familyRole:"外公", family:{ spouse:"chris", children:["chilli","brandy"] } },
+  { id:"brandy", name:"Brandy", nameCn:"布兰迪", breedId:"acd", age:"成年", gender:"女", color:"red", isHeeler:true,
+    relation:"Chilli 的姐姐，Bluey 和 Bingo 的姨妈",
+    personality:["直率","热情","大大咧咧","护短"],
+    likes:"和妹妹叙旧、带孩子户外活动、大声笑",
+    episode:"Chilli 的姐姐，也是红跟趾。和 Chilli 性格互补——一个安静一个热烈",
+    familyRole:"姨妈", family:{ parents:["mort","chris"], siblings:["chilli"] } },
+  { id:"chris", name:"Chris", nameCn:"克里斯", breedId:"acd", age:"老年", gender:"女", color:"blue", isHeeler:true,
+    relation:"Chilli 的妈妈，Bluey 和 Bingo 的外婆（姥姥）",
+    personality:["温柔","细心","爱操心","厨艺好"],
+    likes:"给孙辈做好吃的、织毛衣、家庭聚餐",
+    episode:"Chilli 的母亲，Mort 的妻子。和 Nana（Bandit 的妈妈）是两个不同家庭的长辈",
+    familyRole:"外婆", family:{ spouse:"mort", children:["chilli","brandy"] } },
+  { id:"dougie", name:"Dougie", nameCn:"道奇", breedId:"cavalier", age:"4-5岁", gender:"男",
+    relation:"Bingo 幼儿园的朋友，骑士查理王猎犬，先天失聪",
+    personality:["开朗","聪明","适应力强","爱玩"],
+    likes:"用手语交流、和 Bingo 玩捉迷藏、画画",
+    episode:"《Turtleboy》一集中出现，Dougie 是聋哑狗狗，用手语（Auslan）交流。Bingo 和他成为朋友，证明了友谊不需要语言" },
+  { id:"doreen", name:"Doreen", nameCn:"多琳", breedId:"collie", age:"老年", gender:"女",
+    relation:"Heeler 家附近的邻居老太太，粗毛柯利犬",
+    personality:["热心","爱聊天","有点八卦","心肠软"],
+    likes:"和邻居聊天、关心小孩、浇花",
+    episode:"社区里的热心老邻居，总想帮忙但有时候帮倒忙，非常可爱" },
+  { id:"bella", name:"Bella", nameCn:"贝拉", breedId:"dalmatian", age:"成年", gender:"女",
+    relation:"Chloe 的妈妈，也是 Bluey 学校同学的家长",
+    personality:["温柔","能干","有组织力","爱张罗"],
+    likes:"组织家长活动、照顾孩子们、和 Chilli 聊天",
+    episode:"学校活动时经常出现的家长角色，和 Chilli 是朋友" },
+  { id:"chucky", name:"Chucky", nameCn:"查基", breedId:"beagle", age:"6-7岁", gender:"男",
+    relation:"Bluey 学校附近的朋友，比格犬",
+    personality:["好奇","活泼","爱闻东西","鼻子特别灵"],
+    likes:"到处闻来闻去、追气味、挖洞",
+    episode:"有着超级鼻子的比格犬，什么东西都能闻出来，是班里的「侦探」" },
+  { id:"busker", name:"Busker", nameCn:"巴斯克", breedId:"goldenretriever", age:"成年", gender:"男",
+    relation:"街头表演者，金毛寻回犬",
+    personality:["阳光","有才艺","随性","爱交朋友"],
+    likes:"弹吉他唱歌、和路人互动、在公园晒太阳",
+    episode:"公园里弹琴唱歌的金毛大哥，Bluey 和 Bingo 被他的音乐吸引，跟着跳舞" },
+  { id:"pompommom", name:"Pom Pom's Mom", nameCn:"蓬蓬妈妈", breedId:"pomeranian", age:"成年", gender:"女",
+    relation:"Pom Pom 的妈妈，博美犬家长",
+    personality:["温柔","有耐心","爱打扮","护犊子"],
+    likes:"带 Pom Pom 玩、和其他家长聊天、逛公园",
+    episode:"幼儿园接送时出现的博美妈妈，和 Chilli 是家长朋友" },
+  { id:"shearer", name:"Shearer", nameCn:"希勒", breedId:"collie", age:"成年", gender:"男",
+    relation:"牧羊人，粗毛柯利犬，Bandit 的朋友",
+    personality:["沉稳","爱工作","少言","靠谱"],
+    likes:"放羊、在牧场干活、安静地喝杯茶",
+    episode:"Bandit 在乡下的朋友，一只会牧羊的柯利犬，让 Bluey 见识了真正的农场生活" },
+
+  // --- 新增角色（用户补充图片）---
+  { id:"alfie", name:"Alfie", nameCn:"阿尔菲", breedId:"dingo", age:"6-7岁", gender:"男",
+    relation:"跳蚤市场遇到的小伙伴，澳洲野犬",
+    personality:["热心","认真","有点害羞","乐于助人"],
+    likes:"帮妈妈看摊、交新朋友、探索市场里的新鲜玩意",
+    episode:"《The Claw》中在跳蚤市场帮 Bluey 和 Bingo 玩抓娃娃机的小澳洲野犬，热心又有点腼腆" },
+  { id:"captain", name:"Captain", nameCn:"船长", breedId:"foxhound", age:"成年", gender:"男",
+    relation:"Mia 的爸爸，美国猎狐犬",
+    personality:["温和","有耐心","鼓励型","好爸爸"],
+    likes:"陪女儿尝试新事物、户外活动、在公园散步",
+    episode:"《Bike》中鼓励女儿 Mia 学骑自行车的暖爸，一只温和的美国猎狐犬" },
+  { id:"daisy", name:"Daisy", nameCn:"黛西", breedId:"beagle", age:"6-7岁", gender:"女",
+    relation:"Honey 的家人，比格犬",
+    personality:["开朗","友善","爱冒险","鼻子特别灵"],
+    likes:"户外探险、用鼻子探索世界、和朋友一起到处跑",
+    episode:"Honey 的家人，一只爱闻来闻去的比格犬，和 Honey 是一家人" },
+  { id:"janelle", name:"Janelle", nameCn:"珍妮尔", breedId:"labrador", age:"6-7岁", gender:"女",
+    relation:"Lucky 的家人，拉布拉多犬",
+    personality:["阳光","热情","爱运动","大方"],
+    likes:"游泳、捡球、和朋友一起玩水",
+    episode:"Lucky 的家人，一只活泼的拉布拉多犬，经常出现在学校活动中" },
+  { id:"lila", name:"Lila", nameCn:"莉拉", breedId:"maltese", age:"4-5岁", gender:"女",
+    relation:"Indy 的好朋友，马尔济斯犬",
+    personality:["温柔","胆小","粘人","真诚"],
+    likes:"和 Indy 一起玩、安静的游戏、被妈妈抱着",
+    episode:"《Baby Race》中和 Indy 一起学走路的马尔济斯宝宝，两只小狗是最好的朋友" },
+  { id:"lulu", name:"Lulu", nameCn:"露露", breedId:"jackrussell", age:"6-7岁", gender:"女",
+    relation:"Jack Russell 的家人，杰克罗素梗",
+    personality:["精力旺盛","勇敢","爱玩","不服输"],
+    likes:"跑来跑去、跳跃、探险、什么游戏都要第一个参加",
+    episode:"Jack Russell 家的小姑娘，杰克罗素梗，小小的身体里装着大大的能量" },
+  { id:"marcus", name:"Marcus", nameCn:"马库斯", breedId:"beagle", age:"成年", gender:"男",
+    relation:"Honey 的家人，比格犬",
+    personality:["随和","爱聊天","热心","爱户外"],
+    likes:"带孩子去公园、和其他家长聊天、散步闻花香",
+    episode:"Honey 的爸爸，比格犬，学校活动中经常出现的随和家长" },
+  { id:"maynard", name:"Maynard", nameCn:"梅纳德", breedId:"irishwolfhound", age:"老年", gender:"男",
+    relation:"Mort（Chilli 的爸爸）的老朋友，爱尔兰猎狼犬",
+    personality:["悠闲","沉稳","爱安静","有点倔"],
+    likes:"钓鱼、木雕、在湖边小屋发呆、坚决不买手机",
+    episode:"《Grandad》中住在湖边小屋的巨型老狗，和 Mort 是老哥们，Bluey 和 Bingo 去拜访他时发生了一系列有趣的事" },
+  { id:"mia", name:"Mia", nameCn:"米娅", breedId:"englishsetter", age:"6-7岁", gender:"女",
+    relation:"Captain 的女儿，Bluey 的朋友，英国塞特犬",
+    personality:["温柔","有点胆小","努力","乖巧"],
+    likes:"和爸爸在一起、慢慢学新东西、和 Bluey 一起玩",
+    episode:"《Bike》中学骑自行车的英国塞特犬小姑娘，爸爸 Captain 一直在旁边温柔地鼓励她" },
+  { id:"wendy", name:"Wendy", nameCn:"温蒂", breedId:"chowchow", age:"成年", gender:"女",
+    relation:"Judo 的妈妈，Heeler 家的邻居，松狮犬",
+    personality:["优雅","有点强势","其实很热心","爱干净"],
+    likes:"园艺、打理家里、和 Chilli 做邻居、带 Judo 出门",
+    episode:"Heeler 家的邻居，Judo 的妈妈，松狮犬。看似高冷但其实很热心，和 Chilli 是邻居兼朋友" },
+  { id:"mrsretriever", name:"Mrs. Retriever", nameCn:"寻回犬老师", breedId:"goldenretriever", age:"成年", gender:"女",
+    relation:"学校的老师，金毛寻回犬",
+    personality:["温柔","有耐心","善于引导","爱笑"],
+    likes:"教书、和孩子们在一起、户外课程、讲故事",
+    episode:"学校里的金毛老师，温柔有耐心，总是微笑着引导孩子们学习，和 Calypso 是同事" }
+];
+
+// ====================== 故事课堂数据 ======================
+const storyThemes = [
+  { id:"all", label:"全部", color:"#1D9E75" },
+  { id:"resilience", label:"坚韧勇气", color:"#BA7517" },
+  { id:"emotion", label:"情绪管理", color:"#D4537E" },
+  { id:"friendship", label:"分享友情", color:"#378ADD" },
+  { id:"growth", label:"成长放手", color:"#1D9E75" }
+];
+
+const stories = [
+  { id:"bike", title:"Bike", titleCn:"学骑自行车", season:1, episode:11, imdbRating:0,
+    themes:["resilience"], characterIds:["bluey","bandit","bingo"],
+    summary:"Bluey 学骑自行车摔了就想放弃。Bandit 没有说教，而是让她看旁边更小的孩子——有的够不到饮水机、有的够不到攀爬架，但都在坚持。Bluey 受到感染，重新上了车。",
+    lesson:"韧性不是被逼出来的，是被同伴启发的",
+    discussion:["如果你摔倒了，你会像 Bluey 一样再试一次吗？","你有没有看到别的小朋友在坚持做事？","你觉得 Bandit 为什么要带 Bluey 看别人？"]
+  },
+  { id:"cricket", title:"Cricket", titleCn:"板球", season:3, episode:47, imdbRating:9.7,
+    themes:["resilience"], characterIds:["rusty","bandit"],
+    summary:"Rusty 是个板球迷，走路都带着球拍。面对比他大比他强的小朋友 Tiny，他不退缩，被球打中了也站起来继续。但最后一击——他把球轻轻打给妹妹接住，主动出局。Bandit 说：这才是板球的精髓。",
+    lesson:"面对强敌不退缩，赢了也不忘照顾弱小",
+    discussion:["如果你是 Rusty，最后一球你会怎么选？","你有没有遇到过'明明能赢但选择让步'的事？","为什么 Bandit 说那才是'板球的精髓'？"]
+  },
+  { id:"thebeach", title:"The Beach", titleCn:"海滩", season:1, episode:50, imdbRating:0,
+    themes:["resilience"], characterIds:["bluey","chilli"],
+    summary:"全家去海滩，Chilli 独自去散步，Bluey 悄悄跟上去。走着走着妈妈的脚印被海水冲走了，Bluey 害怕了，但回头看自己已经走了这么远，鼓起勇气继续。一路上她观察螃蟹、水母，最终追上了妈妈。",
+    lesson:"勇敢往前走，回头看看自己已经走了多远",
+    discussion:["Bluey 害怕的时候是怎么做的？","你有没有一个人完成过觉得很难的事？","为什么回头看自己走过的路会变勇敢？"]
+  },
+  { id:"yogaball", title:"Yoga Ball", titleCn:"瑜伽球", season:1, episode:16, imdbRating:0,
+    themes:["emotion"], characterIds:["bingo","bandit","chilli"],
+    summary:"Bandit 和 Bingo 玩球太粗鲁了，Bingo 不开心但不敢说。Chilli 教她练习'大狗叫声'——用大声表达'我不喜欢这样'。Bingo 学会了之后，Bandit 立刻就理解了她的感受。",
+    lesson:"不高兴时可以说出来，大人会听你的",
+    discussion:["Bingo 为什么一开始不敢说不？","你有没有不敢说'我不喜欢'的时候？","如果你不舒服，应该怎么做？"]
+  },
+  { id:"unicorse", title:"Unicorse", titleCn:"独角兽", season:3, episode:7, imdbRating:0,
+    themes:["emotion"], characterIds:["bluey","bandit","chilli"],
+    summary:"Bandit 用独角兽手偶跟 Bluey 玩，手偶各种捣蛋，Bluey 又开心又生气。Chilli 引导她思考：有些事情你改变不了（比如手偶的捣蛋），但你可以选择怎么回应。",
+    lesson:"区分'能控制的'和'不能控制的'，把精力放在能做的事上",
+    discussion:["有什么事是你改变不了的？","遇到改变不了的事，你可以怎么做？","你觉得生气有用吗？还有别的办法吗？"]
+  },
+  { id:"camping", title:"Camping", titleCn:"露营", season:1, episode:43, imdbRating:9.6,
+    themes:["friendship"], characterIds:["bluey"],
+    summary:"露营时 Bluey 遇到一个说法语的小男孩，两人语言不通却玩得超开心。片尾闪进未来——两人长大后再次相遇。孩子天生的连接能力，大人反而不如。",
+    lesson:"友谊不需要语言，真诚就够了",
+    discussion:["Bluey 和法语小男孩是怎么玩的？","你有没有跟说话听不懂的人玩过？","交朋友一定要会说话吗？"]
+  },
+  { id:"grannies", title:"Grannies", titleCn:"奶奶游戏", season:1, episode:28, imdbRating:0,
+    themes:["friendship"], characterIds:["bluey","bingo"],
+    summary:"Bluey 和 Bingo 扮演两个奶奶'Rita 和 Janet'，但为'奶奶会不会跳 Floss 舞'吵翻了。Bluey 没有认输也没逼 Bingo 认输，而是教奶奶学跳 Floss——用自己的行动证明给妹妹看，同时两人继续开心玩。",
+    lesson:"争论赢了不如想个办法让大家都开心",
+    discussion:["Bluey 和 Bingo 为什么吵架？","Bluey 是怎么解决分歧的？","你和朋友意见不同时会怎么办？"]
+  },
+  { id:"hammerbarn", title:"Hammerbarn", titleCn:"家居超市", season:2, episode:17, imdbRating:0,
+    themes:["friendship"], characterIds:["bluey","bingo","bandit"],
+    summary:"超市购物时 Bluey 和 Bingo 争着把购物车里的东西分成'我的''你的'。遇到没法分的独件商品就闹矛盾。最后她们学会共建'小家园'——分享比独占更有趣。",
+    lesson:"争抢让你不开心，分享让你更开心",
+    discussion:["Bluey 和 Bingo 为什么吵架？","什么东西是没法分的？","分享和独占，哪个更开心？"]
+  },
+  { id:"babyrace", title:"Baby Race", titleCn:"宝宝赛跑", season:2, episode:50, imdbRating:9.6,
+    themes:["growth"], characterIds:["chilli","bluey"],
+    summary:"Chilli 回忆 Bluey 宝宝时期——她总拿 Bluey 跟邻居 Judo 比：翻身、坐、爬、走，Bluey 样样落后。Chilli 焦虑到崩溃。直到 Coco 妈妈 Bella 来看她，说了一句'你已经做得很好了'，Chilli 才放下执念。之后 Bluey 反而在厨房主动走向妈妈，迈出了第一步。",
+    lesson:"跑自己的赛，不跟别人比。也告诉家长：你做得很好了",
+    discussion:["Chilli 为什么焦虑？","Bella 阿姨说了什么让 Chilli 放心了？","你有没有跟别人比过？比完开心吗？"]
+  },
+  { id:"sleepytime", title:"Sleepytime", titleCn:"睡觉时间", season:2, episode:26, imdbRating:9.8,
+    themes:["growth"], characterIds:["bingo","chilli"],
+    summary:"Bingo 想整晚睡自己床。梦中她从地球蛋里孵化出来，在宇宙中寻找太阳（代表妈妈）。太阳说：我会永远在这里，即使你看不见我，因为我爱你。Bingo 最终回到自己的'星球'（自己的床），独立睡到天亮。",
+    lesson:"长大需要勇气，但爱一直在，即使看不见",
+    discussion:["Bingo 梦里的太阳代表谁？","太阳说'即使你看不见我'是什么意思？","你敢一个人睡吗？为什么敢或不敢？"]
+  },
+  { id:"copycat", title:"Copycat", titleCn:"模仿", season:1, episode:38, imdbRating:0,
+    themes:["growth"], characterIds:["bluey","bandit","bingo"],
+    summary:"Bluey 一路模仿 Bandit，直到发现一只受伤的小鸟。送到兽医那里，小鸟还是走了。Bluey 很难过，但通过跟 Bingo 重新扮演今天的故事，她慢慢接受了'有些事我们控制不了'。",
+    lesson:"失去是生活的一部分，难过是正常的，说出来会好一些",
+    discussion:["Bluey 为什么难过？","你有没有失去过喜欢的东西？","难过的时候可以怎么做？"]
+  },
+  { id:"thesign", title:"The Sign", titleCn:"告示牌", season:3, episode:49, imdbRating:9.8,
+    themes:["growth"], characterIds:["bluey","bingo","bandit","chilli"],
+    summary:"家里要卖房搬家，Bluey 非常抗拒。老师 Calypso 讲了一个农人的故事——好事坏事不断反转，最后'也许吧'。Bluey 慢慢理解了：改变本身没有好坏，时间会给出答案。结尾房子没卖成，但全家都学到了一课。",
+    lesson:"面对改变不需要害怕，'也许吧'——时间会告诉你",
+    discussion:["Bluey 为什么不想搬家？","Calypso 老师的故事是什么意思？","你遇到过什么变化？后来怎么样了？"]
+  }
+];
+
+// ====================== 工具函数 ======================
+function getBreed(breedId) { return breeds.find(b => b.id === breedId); }
+function getCharacter(id) { return characters.find(c => c.id === id); }
+
+// 根据性格匹配动效 class
+function getAnimClass(char) {
+  const p = (char.personality || []).join('');
+  if (/活泼|爱玩|精力|任性|好奇|工作狂|自信|有领导力/.test(p)) return 'anim-bounce';
+  if (/优雅|温柔|高冷|独立|高贵|洒脱|浪漫/.test(p)) return 'anim-sway';
+  if (/懒|爱睡|慢|沉稳|少言|憨厚|爱撒娇|温顺|粘人/.test(p)) return 'anim-breathe';
+  if (/敏感|害羞|胆小|紧张|急躁|固执|倔强/.test(p)) return 'anim-wiggle';
+  return 'anim-bounce';
+}
+
+// 角色 ID → 中文名映射（用于占位提示）
+function getCharDisplayName(char) { return char.nameCn || char.name; }
+
+// 渲染角色全身图（自动尝试 jpg/jpeg/png/webp，失败显示占位提示）
+// sizeMode: 'card' | 'modal' | 'result'
+function charImageHTML(char, sizeMode) {
+  const id = char.id;
+  const name = getCharDisplayName(char);
+  const animClass = getAnimClass(char);
+  let w, h, wrapClass = '';
+  if (sizeMode === 'modal') { w = 200; h = 240; wrapClass = 'modal-size'; }
+  else if (sizeMode === 'result') { w = 220; h = 260; }
+  else { w = 130; h = 150; } // card
+  return '<div class="char-img-wrap ' + animClass + ' ' + wrapClass + '" ' +
+    'style="width:' + w + 'px;height:' + h + 'px" data-id="' + id + '">' +
+    '<img class="char-img" alt="' + name + '全身图" />' +
+    '<div class="char-placeholder">' +
+      '<div style="font-size:32px;line-height:1">📷</div>' +
+      '<div style="font-size:11px;color:#5A6072;margin-top:6px;line-height:1.4">' +
+        '<b style="color:#2D3142">' + name + '</b><br>' +
+        '请将全身图保存为<br>' +
+        '<code>images/' + id + '.jpg</code>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+// 尝试加载图片：按 jpg → jpeg → png → webp 顺序
+function tryLoadCharImage(wrapEl) {
+  if (!wrapEl || wrapEl.dataset.loaded === '1') return;
+  const id = wrapEl.dataset.id;
+  const img = wrapEl.querySelector('.char-img');
+  const formats = ['jpg', 'jpeg', 'png', 'webp'];
+  let idx = 0;
+  function tryNext() {
+    if (idx >= formats.length) {
+      wrapEl.classList.add('failed');
+      return;
+    }
+    const fmt = formats[idx++];
+    const test = new Image();
+    test.onload = function() {
+      img.src = test.src;
+      wrapEl.classList.add('loaded');
+      wrapEl.dataset.loaded = '1';
+    };
+    test.onerror = tryNext;
+    test.src = 'images/' + id + '.' + fmt;
+  }
+  tryNext();
+}
+
+// 批量加载容器内的所有角色图
+function loadAllCharImages(container) {
+  (container || document).querySelectorAll('.char-img-wrap').forEach(tryLoadCharImage);
+}
+
+// 加载 Hero 区四只狗狗的真实图片
+function loadHeroImages() {
+  document.querySelectorAll('.hero-photo').forEach(function(imgEl) {
+    var id = imgEl.dataset.id;
+    var preload = new Image();
+    preload.onload = function() {
+      imgEl.setAttribute('href', 'images/' + id + '.png');
+      imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'href', 'images/' + id + '.png');
+      imgEl.style.transition = 'opacity 0.5s ease';
+      imgEl.style.opacity = '1';
+    };
+    preload.onerror = function() { imgEl.style.opacity = '0'; };
+    preload.src = 'images/' + id + '.png';
+  });
+}
+
+function lightenColor(hex) {
+  const map = {
+    "#3DA5E0":"#5BC0EB","#1E7BB8":"#3DA5E0","#F4A261":"#F8B88B","#E07A1F":"#F4A261",
+    "#2D3142":"#5A6072","#E91E8C":"#F48FB1","#8B4513":"#B87333","#A0522D":"#C9A07C",
+    "#3B2F2F":"#6B5D4F","#D4A574":"#E8C9A0","#5BC0EB":"#9DD5F0","#6B5D4F":"#9C8E80",
+    "#FF8C00":"#FFB04D","#C0C0C0":"#E0E0E0"
+  };
+  return map[hex] || hex;
+}
+
+// ====================== 渲染：犬种筛选chips ======================
+const breedChipsEl = document.getElementById('breedChips');
+const cardsGridEl = document.getElementById('cardsGrid');
+const emptyStateEl = document.getElementById('emptyState');
+let currentFilter = 'all';
+
+function renderBreedChips() {
+  let chips = ['<div class="breed-chip active bg-white border-2 border-[#3DA5E0]/30 text-[#2D3142] font-bold px-4 py-2 rounded-full text-sm" data-breed="all">全部 🐾</div>'];
+  breeds.forEach(b => {
+    const count = characters.filter(c => c.breedId === b.id).length;
+    if (count > 0) {
+      chips.push('<div class="breed-chip bg-white border-2 border-[#3DA5E0]/30 text-[#2D3142] font-semibold px-4 py-2 rounded-full text-sm" data-breed="' + b.id + '">' + b.nameCn + ' ' + b.emoji + ' <span class="opacity-60 text-xs">' + count + '</span></div>');
+    }
+  });
+  breedChipsEl.innerHTML = chips.join('');
+  breedChipsEl.querySelectorAll('.breed-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      breedChipsEl.querySelectorAll('.breed-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.breed;
+      renderCards(document.getElementById('searchInput').value);
+    });
+  });
+}
+
+// ====================== 渲染：角色卡片 ======================
+function renderCards(searchTerm) {
+  searchTerm = searchTerm || '';
+  const term = searchTerm.trim().toLowerCase();
+  let list = characters.filter(c => {
+    const breed = getBreed(c.breedId);
+    const matchBreed = currentFilter === 'all' || c.breedId === currentFilter;
+    const matchSearch = !term ||
+      c.name.toLowerCase().indexOf(term) >= 0 ||
+      (c.nameCn || '').indexOf(term) >= 0 ||
+      breed.nameCn.indexOf(term) >= 0 ||
+      breed.name.toLowerCase().indexOf(term) >= 0;
+    return matchBreed && matchSearch;
+  });
+
+  if (list.length === 0) {
+    cardsGridEl.innerHTML = '';
+    emptyStateEl.classList.remove('hidden');
+    return;
+  }
+  emptyStateEl.classList.add('hidden');
+  cardsGridEl.innerHTML = list.map((c, idx) => {
+    const breed = getBreed(c.breedId);
+    const bgColor = c.isHeeler ? (c.color === 'red' ? '#FDF0E5' : '#E5F4FB') : '#FAFAFA';
+    const accent = c.isHeeler ? (c.color === 'red' ? '#F4A261' : '#3DA5E0') : breed.color;
+    return '<div class="dog-card bg-white rounded-2xl p-3 md:p-4 shadow-md border-2" style="border-color:' + accent + '33;background:' + bgColor + ';animation-delay:' + (idx * 0.04) + 's" data-id="' + c.id + '">' +
+      '<div class="dog-avatar flex justify-center mb-2">' + charImageHTML(c, 'card') + '</div>' +
+      '<div class="text-center">' +
+        '<div class="font-baloo font-bold text-base md:text-lg text-[#2D3142] leading-tight">' + (c.nameCn || c.name) + '</div>' +
+        '<div class="text-xs text-[#5A6072]">' + c.name + '</div>' +
+        '<div class="inline-block mt-1.5 px-2 py-0.5 rounded-full text-xs font-bold" style="background:' + accent + '22;color:' + accent + '">' + breed.nameCn + '</div>' +
+        '<div class="text-xs text-[#5A6072] mt-1">' + c.age + ' · ' + c.gender + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  // 加载所有角色图片
+  loadAllCharImages(cardsGridEl);
+
+  cardsGridEl.querySelectorAll('.dog-card').forEach(card => {
+    card.addEventListener('click', function() { showDetail(card.dataset.id); });
+  });
+}
+
+// ====================== 详情Modal ======================
+const detailModal = document.getElementById('detailModal');
+const modalContent = document.getElementById('modalContent');
+document.getElementById('closeModal').addEventListener('click', closeDetail);
+detailModal.addEventListener('click', function(e) { if (e.target === detailModal) closeDetail(); });
+
+function showDetail(id) {
+  const c = getCharacter(id);
+  const breed = getBreed(c.breedId);
+  const accent = c.isHeeler ? (c.color === 'red' ? '#F4A261' : '#3DA5E0') : breed.color;
+  const lightBg = c.isHeeler ? (c.color === 'red' ? '#FDF0E5' : '#E5F4FB') : '#F5F5F5';
+  modalContent.innerHTML =
+    '<div class="p-6 md:p-8" style="background:linear-gradient(135deg, ' + lightBg + ', white)">' +
+      '<div class="flex flex-col md:flex-row items-center gap-6 mb-6">' +
+        '<div class="flex-shrink-0 modal-avatar">' + charImageHTML(c, 'modal') + '</div>' +
+        '<div class="text-center md:text-left flex-1">' +
+          '<div class="font-baloo font-extrabold text-3xl text-[#2D3142]">' + (c.nameCn || c.name) + '</div>' +
+          '<div class="text-lg text-[#5A6072]">' + c.name + '</div>' +
+          '<div class="flex flex-wrap gap-2 justify-center md:justify-start mt-2">' +
+            '<span class="px-3 py-1 rounded-full text-sm font-bold text-white" style="background:' + accent + '">' + breed.nameCn + '</span>' +
+            '<span class="px-3 py-1 rounded-full text-sm font-bold bg-white text-[#2D3142] border">' + c.age + '</span>' +
+            '<span class="px-3 py-1 rounded-full text-sm font-bold bg-white text-[#2D3142] border">' + c.gender + '</span>' +
+          '</div>' +
+          '<div class="flex gap-2 mt-3 justify-center md:justify-start">' +
+            '<button class="speak-btn speak-zh bg-[#3DA5E0] hover:bg-[#1E7BB8] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition" data-id="' + c.id + '">🔊 听中文</button>' +
+            '<button class="speak-btn speak-en bg-[#F4A261] hover:bg-[#E07A1F] text-white text-sm font-bold px-4 py-2 rounded-full shadow transition" data-id="' + c.id + '">🔊 Listen English</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bg-white rounded-2xl p-4 mb-4 shadow-sm"><div class="font-baloo font-bold text-[#2D3142] mb-1">📋 身份</div><div class="text-[#5A6072] text-sm">' + c.relation + '</div></div>' +
+      '<div class="bg-white rounded-2xl p-4 mb-4 shadow-sm"><div class="font-baloo font-bold text-[#2D3142] mb-2">🌟 性格特点</div><div class="flex flex-wrap gap-2">' +
+        c.personality.map(p => '<span class="px-3 py-1 rounded-full text-sm font-semibold" style="background:' + accent + '22;color:' + accent + '">' + p + '</span>').join('') +
+      '</div></div>' +
+      '<div class="bg-white rounded-2xl p-4 mb-4 shadow-sm"><div class="font-baloo font-bold text-[#2D3142] mb-1">❤️ 喜欢</div><div class="text-[#5A6072] text-sm">' + c.likes + '</div></div>' +
+      '<div class="bg-white rounded-2xl p-4 mb-4 shadow-sm"><div class="font-baloo font-bold text-[#2D3142] mb-1">🎬 剧集亮点</div><div class="text-[#5A6072] text-sm">' + c.episode + '</div></div>' +
+      (function() {
+        var charStories = stories.filter(function(s) { return s.characterIds.indexOf(c.id) >= 0; });
+        if (charStories.length === 0) return '';
+        var items = charStories.map(function(s) {
+          var t = getThemeLabel(s.themes[0]);
+          var rating = s.imdbRating > 0 ? ' <span class="text-xs text-[#1D9E75] font-bold">IMDB ' + s.imdbRating + '</span>' : '';
+          return '<div class="flex items-center gap-2 py-2 px-3 rounded-xl hover:bg-[#E1F5EE] cursor-pointer transition story-jump" data-story-id="' + s.id + '">' +
+            '<span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:' + t.color + '22;color:' + t.color + '">' + t.label + '</span>' +
+            '<span class="font-semibold text-sm text-[#2D3142]">' + s.title + '</span>' +
+            '<span class="text-xs text-[#888]">' + s.titleCn + '</span>' +
+            rating +
+            '<span class="ml-auto text-[#1D9E75] text-xs font-bold">查看 ▸</span>' +
+          '</div>';
+        }).join('');
+        return '<div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">' +
+          '<div class="font-baloo font-bold text-[#2D3142] mb-2">📖 登场故事</div>' +
+          '<div class="space-y-1">' + items + '</div>' +
+        '</div>';
+      })() +
+      '<div class="rounded-2xl p-4 mb-4" style="background:' + lightBg + '">' +
+        '<div class="font-baloo font-bold text-[#2D3142] mb-2">' + breed.emoji + ' 犬种小百科 · ' + breed.nameCn + ' <span class="text-xs text-[#5A6072] font-normal">' + breed.name + '</span></div>' +
+        '<div class="grid grid-cols-2 gap-3 text-sm mb-3">' +
+          '<div><span class="text-[#5A6072]">原产地：</span><b>' + breed.origin + '</b></div>' +
+          '<div><span class="text-[#5A6072]">体型：</span><b>' + breed.size + '</b></div>' +
+          '<div><span class="text-[#5A6072]">体重：</span><b>' + breed.weight + '</b></div>' +
+          '<div><span class="text-[#5A6072]">寿命：</span><b>' + breed.lifespan + '</b></div>' +
+        '</div>' +
+        '<div class="text-sm mb-2"><span class="font-bold text-[#2D3142]">外观：</span><span class="text-[#5A6072]">' + breed.appearance + '</span></div>' +
+        '<div class="text-sm mb-2"><span class="font-bold text-[#2D3142]">性格：</span><span class="text-[#5A6072]">' + breed.personality.join('、') + '</span></div>' +
+        '<div class="bg-white/70 rounded-xl p-3 text-sm text-[#5A6072]">💡 <b>趣闻：</b>' + breed.funFact + '</div>' +
+      '</div>' +
+    '</div>';
+  detailModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  // 加载详情页大图
+  loadAllCharImages(modalContent);
+  // 绑定语音按钮
+  modalContent.querySelector('.speak-zh').addEventListener('click', function() { speakRole(this.dataset.id, 'zh', this); });
+  modalContent.querySelector('.speak-en').addEventListener('click', function() { speakRole(this.dataset.id, 'en', this); });
+  // 绑定故事跳转
+  modalContent.querySelectorAll('.story-jump').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var sid = this.dataset.storyId;
+      closeDetail();
+      expandStory(sid);
+    });
+  });
+}
+
+// ====================== 语音合成（中英文） ======================
+function speakRole(id, lang, btn) {
+  const c = getCharacter(id);
+  const breed = getBreed(c.breedId);
+  if (!('speechSynthesis' in window)) {
+    alert('当前浏览器不支持语音合成，请换用 Chrome/Edge 等现代浏览器');
+    return;
+  }
+  // 停止正在播放的语音，清除所有按钮的 speaking 状态
+  speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+
+  let text;
+  if (lang === 'zh') {
+    text = c.nameCn + '。犬种是' + breed.nameCn + '。' + c.relation + '。性格特点是' + c.personality.join('、') + '。';
+  } else {
+    text = c.name + '. Breed: ' + breed.name + '. ' + (c.relationEn || 'A character from the animated series Bluey.') +
+           ' Personality: ' + c.personality.join(', ') + '.';
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'zh' ? 'zh-CN' : 'en-AU';
+  u.rate = lang === 'zh' ? 0.95 : 0.9;
+  u.pitch = 1.15;
+  u.onend = function() { if (btn) btn.classList.remove('speaking'); };
+  u.onerror = function() { if (btn) btn.classList.remove('speaking'); };
+  if (btn) btn.classList.add('speaking');
+  // 稍延迟避免某些浏览器首次调用吞字
+  setTimeout(function() { speechSynthesis.speak(u); }, 100);
+}
+
+function closeDetail() {
+  detailModal.classList.add('hidden');
+  document.body.style.overflow = '';
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+// ====================== 家族关系树 ======================
+const familyTreeEl = document.getElementById('familyTree');
+
+function renderFamilyTree() {
+  // 三代布局：每对夫妻并排，像爷爷奶奶一样放在一起
+  // 左侧 Heeler 家族 + 右侧 Chilli 娘家
+  const nodes = {
+    // 第一代：爷爷奶奶（Heeler 家）
+    bob:    { x:330, y:80,  name:"Bob 爷爷",     color:"#3DA5E0" },
+    nana:   { x:440, y:80,  name:"Nana 奶奶",    color:"#3DA5E0" },
+    // 第一代：外公外婆（Chilli 娘家）
+    mort:   { x:680, y:80,  name:"Mort 外公",    color:"#E76F51" },
+    chris:  { x:790, y:80,  name:"Chris 外婆",   color:"#E76F51" },
+    // 第二代：三对夫妻并排 + 姨妈
+    rad:    { x:60,  y:260, name:"Rad 伯父",     color:"#3DA5E0" },
+    frisky: { x:160, y:260, name:"Frisky 伯母",  color:"#F4A261" },
+    bandit: { x:330, y:260, name:"Bandit 爸爸",  color:"#3DA5E0" },
+    chilli: { x:440, y:260, name:"Chilli 妈妈",  color:"#E76F51" },
+    stripe: { x:620, y:260, name:"Stripe 叔叔",  color:"#3DA5E0" },
+    trixie: { x:720, y:260, name:"Trixie 婶婶",  color:"#F4A261" },
+    brandy: { x:900, y:260, name:"Brandy 姨妈",  color:"#E76F51" },
+    // 第三代：孩子们
+    bluey:  { x:330, y:450, name:"Bluey",        color:"#3DA5E0" },
+    bingo:  { x:440, y:450, name:"Bingo",        color:"#F4A261" },
+    muffin: { x:620, y:450, name:"Muffin 堂姐",  color:"#3DA5E0" },
+    socks:  { x:720, y:450, name:"Socks 堂妹",   color:"#3DA5E0" }
+  };
+
+  const lines = [
+    // 夫妻
+    { from:"bob", to:"nana", type:"spouse" },
+    { from:"mort", to:"chris", type:"spouse" },
+    { from:"rad", to:"frisky", type:"spouse" },
+    { from:"bandit", to:"chilli", type:"spouse" },
+    { from:"stripe", to:"trixie", type:"spouse" },
+    // Heeler 家亲子：Bob→Rad, Bandit, Stripe
+    { from:"bob", to:"rad", type:"parent" },
+    { from:"bob", to:"bandit", type:"parent" },
+    { from:"bob", to:"stripe", type:"parent" },
+    // Chilli 娘家亲子：Mort→Chilli, Brandy
+    { from:"mort", to:"chilli", type:"parent" },
+    { from:"mort", to:"brandy", type:"parent" },
+    // 第三代亲子
+    { from:"bandit", to:"bluey", type:"parent" },
+    { from:"bandit", to:"bingo", type:"parent" },
+    { from:"stripe", to:"muffin", type:"parent" },
+    { from:"stripe", to:"socks", type:"parent" }
+  ];
+
+  // 夫妻对照表：用于从夫妻中点画亲子线
+  const spouseOf = {};
+  lines.filter(function(l) { return l.type === "spouse"; }).forEach(function(l) {
+    spouseOf[l.from] = l.to;
+    spouseOf[l.to] = l.from;
+  });
+
+  let svg = '<defs>';
+  Object.keys(nodes).forEach(id => {
+    svg += '<clipPath id="clip-ft-' + id + '"><circle cx="0" cy="0" r="29"/></clipPath>';
+  });
+  svg += '</defs>';
+
+  svg += '<text x="525" y="35" text-anchor="middle" font-family="Baloo 2" font-size="18" font-weight="700" fill="#2D3142">Heeler 家族三代关系图</text>';
+  svg += '<text x="385" y="55" text-anchor="middle" font-size="11" fill="#3DA5E0" opacity="0.6">Heeler 家（爸爸家）</text>';
+  svg += '<text x="735" y="55" text-anchor="middle" font-size="11" fill="#E76F51" opacity="0.6">Chilli 娘家（妈妈家）</text>';
+
+  lines.forEach(line => {
+    const f = nodes[line.from], t = nodes[line.to];
+    if (line.type === "spouse") {
+      // 夫妻横线：从左圆右边到右圆左边
+      var lx = Math.min(f.x, t.x), rx = Math.max(f.x, t.x);
+      svg += '<line class="family-line" data-from="' + line.from + '" data-to="' + line.to + '" x1="' + (lx + 30) + '" y1="' + f.y + '" x2="' + (rx - 30) + '" y2="' + t.y + '" stroke="#F4A261" stroke-width="3" stroke-dasharray="4 4" opacity="0.7"/>';
+    } else {
+      // 亲子线：从夫妻中点向下到孩子，颜色跟随父亲节点
+      var sId = spouseOf[line.from];
+      var startX = sId && nodes[sId] ? (f.x + nodes[sId].x) / 2 : f.x;
+      var startY = f.y + 30;
+      var endX = t.x;
+      var endY = t.y - 30;
+      var midY = (startY + endY) / 2;
+      var lineColor = f.color || '#3DA5E0';
+      svg += '<path class="family-line" data-from="' + line.from + '" data-to="' + line.to + '" d="M ' + startX + ' ' + startY + ' C ' + startX + ' ' + midY + ', ' + endX + ' ' + midY + ', ' + endX + ' ' + endY + '" stroke="' + lineColor + '" stroke-width="2.5" fill="none" opacity="0.6"/>';
+    }
+  });
+
+  Object.keys(nodes).forEach(id => {
+    const n = nodes[id];
+    svg += '<g class="family-node" data-id="' + id + '" transform="translate(' + n.x + ',' + n.y + ')">' +
+      '<circle r="32" fill="white" stroke="' + n.color + '" stroke-width="3"/>' +
+      '<g class="ft-fallback" style="opacity:1;transition:opacity 0.4s ease">' + miniDog(n.color) + '</g>' +
+      '<image class="ft-photo" x="-29" y="-29" width="58" height="58" ' +
+        'preserveAspectRatio="xMidYMin slice" clip-path="url(#clip-ft-' + id + ')" ' +
+        'style="opacity:0" data-id="' + id + '"/>' +
+      '<text y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#2D3142">' + n.name + '</text>' +
+    '</g>';
+  });
+
+  svg += '<g transform="translate(40, 530)">' +
+    '<line x1="0" y1="0" x2="30" y2="0" stroke="#F4A261" stroke-width="3" stroke-dasharray="4 4"/>' +
+    '<text x="38" y="4" font-size="12" fill="#5A6072">夫妻</text>' +
+    '<line x1="100" y1="0" x2="130" y2="0" stroke="#3DA5E0" stroke-width="3"/>' +
+    '<text x="138" y="4" font-size="12" fill="#5A6072">Heeler 家亲子</text>' +
+    '<line x1="250" y1="0" x2="280" y2="0" stroke="#E76F51" stroke-width="3"/>' +
+    '<text x="288" y="4" font-size="12" fill="#5A6072">娘家亲子</text>' +
+    '<text x="360" y="4" font-size="11" fill="#5A6072" opacity="0.7">（点击狗狗高亮亲属，点空白处取消）</text>' +
+  '</g>';
+
+  familyTreeEl.innerHTML = svg;
+
+  // Async load character photos into family tree nodes
+  Object.keys(nodes).forEach(id => {
+    const imgEl = familyTreeEl.querySelector('.ft-photo[data-id="' + id + '"]');
+    if (!imgEl) return;
+    const fallback = imgEl.parentNode.querySelector('.ft-fallback');
+    const preload = new Image();
+    preload.onload = function() {
+      imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'href', 'images/' + id + '.png');
+      imgEl.setAttribute('href', 'images/' + id + '.png');
+      imgEl.style.opacity = '1';
+      if (fallback) fallback.style.opacity = '0';
+    };
+    preload.onerror = function() {
+      // Image failed — keep miniDog fallback visible
+      imgEl.style.opacity = '0';
+    };
+    preload.src = 'images/' + id + '.png';
+  });
+
+  familyTreeEl.querySelectorAll('.family-node').forEach(node => {
+    node.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const id = node.dataset.id;
+      const relatives = getRelatives(id);
+      familyTreeEl.querySelectorAll('.family-node').forEach(n => {
+        if (n.dataset.id === id) { n.classList.add('highlight'); n.classList.remove('dimmed'); }
+        else if (relatives.indexOf(n.dataset.id) >= 0) { n.classList.remove('highlight'); n.classList.remove('dimmed'); }
+        else { n.classList.add('dimmed'); n.classList.remove('highlight'); }
+      });
+      familyTreeEl.querySelectorAll('.family-line').forEach(l => {
+        if (l.dataset.from === id || l.dataset.to === id) { l.classList.add('highlight'); l.classList.remove('dimmed'); }
+        else if (relatives.indexOf(l.dataset.from) >= 0 && relatives.indexOf(l.dataset.to) >= 0) { l.classList.remove('dimmed'); l.classList.remove('highlight'); }
+        else { l.classList.add('dimmed'); l.classList.remove('highlight'); }
+      });
+    });
+  });
+
+  familyTreeEl.addEventListener('click', function(e) {
+    if (e.target === familyTreeEl) resetHighlight();
+  });
+}
+
+function miniDog(color) {
+  const light = lightenColor(color);
+  return '<g>' +
+    '<ellipse cx="0" cy="2" rx="18" ry="15" fill="' + color + '"/>' +
+    '<ellipse cx="0" cy="6" rx="11" ry="9" fill="' + light + '"/>' +
+    '<circle cx="-6" cy="-2" r="2" fill="#2D3142"/>' +
+    '<circle cx="6" cy="-2" r="2" fill="#2D3142"/>' +
+    '<circle cx="0" cy="4" r="1.8" fill="#2D3142"/>' +
+    '<path d="M-3 7 Q0 9 3 7" stroke="#2D3142" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-12 -10 L-6 0 L-16 -4 Z" fill="' + color + '"/>' +
+    '<path d="M12 -10 L6 0 L16 -4 Z" fill="' + color + '"/>' +
+  '</g>';
+}
+
+function getRelatives(id) {
+  const c = getCharacter(id);
+  if (!c || !c.family) return [];
+  const r = [];
+  ['spouse','parents','children','siblings'].forEach(k => {
+    if (c.family[k]) {
+      const arr = Array.isArray(c.family[k]) ? c.family[k] : [c.family[k]];
+      arr.forEach(x => { if (r.indexOf(x) < 0) r.push(x); });
+    }
+  });
+  if (c.family.grandparents) c.family.grandparents.forEach(x => { if (r.indexOf(x) < 0) r.push(x); });
+  const parents = c.family.parents || [];
+  parents.forEach(p => {
+    const pc = getCharacter(p);
+    if (pc && pc.family && pc.family.spouse && r.indexOf(pc.family.spouse) < 0) r.push(pc.family.spouse);
+  });
+  return r;
+}
+
+function resetHighlight() {
+  familyTreeEl.querySelectorAll('.family-node').forEach(n => { n.classList.remove('highlight','dimmed'); });
+  familyTreeEl.querySelectorAll('.family-line').forEach(l => { l.classList.remove('highlight','dimmed'); });
+}
+
+// ====================== 犬种百科 ======================
+function renderBreedEncyclopedia() {
+  const el = document.getElementById('breedEncyclopedia');
+  el.innerHTML = breeds.map(b => {
+    const count = characters.filter(c => c.breedId === b.id).length;
+    return '<div class="bg-white rounded-2xl shadow-md overflow-hidden border-l-4" style="border-color:' + b.color + '">' +
+      '<div class="p-5 cursor-pointer breed-toggle">' +
+        '<div class="flex items-center justify-between">' +
+          '<div><div class="font-baloo font-bold text-lg text-[#2D3142]">' + b.emoji + ' ' + b.nameCn + '</div><div class="text-xs text-[#5A6072]">' + b.name + '</div></div>' +
+          '<div class="text-right"><div class="text-xs text-[#5A6072]">角色数</div><div class="font-baloo font-bold text-xl" style="color:' + b.color + '">' + count + '</div></div>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-1 mt-2">' +
+          b.personality.slice(0,3).map(p => '<span class="text-xs px-2 py-0.5 rounded-full" style="background:' + b.color + '22;color:' + b.color + '">' + p + '</span>').join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="breed-detail hidden p-5 pt-0 border-t border-gray-100">' +
+        '<div class="grid grid-cols-2 gap-2 text-sm mt-3">' +
+          '<div><span class="text-[#5A6072]">原产地：</span><b>' + b.origin + '</b></div>' +
+          '<div><span class="text-[#5A6072]">体型：</span><b>' + b.size + '</b></div>' +
+          '<div><span class="text-[#5A6072]">体重：</span><b>' + b.weight + '</b></div>' +
+          '<div><span class="text-[#5A6072]">寿命：</span><b>' + b.lifespan + '</b></div>' +
+        '</div>' +
+        '<div class="text-sm mt-3"><b>外观：</b>' + b.appearance + '</div>' +
+        '<div class="text-sm mt-2"><b>性格：</b>' + b.personality.join('、') + '</div>' +
+        '<div class="bg-[#FFF8E7] rounded-xl p-3 text-sm mt-3">💡 ' + b.funFact + '</div>' +
+        (count > 0 ? '<div class="mt-3 text-sm"><b>代表角色：</b>' + characters.filter(c=>c.breedId===b.id).map(c=>c.nameCn||c.name).join('、') + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  el.querySelectorAll('.breed-toggle').forEach(t => {
+    t.addEventListener('click', function() { t.nextElementSibling.classList.toggle('hidden'); });
+  });
+}
+
+// ====================== 性格测试 ======================
+const personalityQuestions = [
+  { q:"周末你最想干嘛？", options:[
+    { text:"🏠 窝在家里玩想象游戏", scores:{ bluey:2, bingo:1 } },
+    { text:"🎨 安静画画或做手工", scores:{ bingo:2, indy:1 } },
+    { text:"🏃 出去运动跑跳", scores:{ rusty:2, mackenzie:1 } },
+    { text:"😴 吃吃喝喝睡懒觉", scores:{ bandit:2, winton:1 } }
+  ]},
+  { q:"遇到新朋友，你通常？", options:[
+    { text:"🎉 立刻拉人家一起玩", scores:{ bluey:2, muffin:1 } },
+    { text:"😊 微笑着慢慢熟悉", scores:{ bingo:2, chloe:1 } },
+    { text:"🤔 先观察一阵", scores:{ mackenzie:2, snickers:1 } },
+    { text:"💁 优雅登场", scores:{ indy:2, calypso:1 } }
+  ]},
+  { q:"你最像家里的？", options:[
+    { text:"👨 大孩子，带头玩", scores:{ bluey:2, bandit:1 } },
+    { text:"👧 小孩子，跟着玩", scores:{ bingo:2, socks:1 } },
+    { text:"👨‍👩 爸妈型，操心大家", scores:{ chilli:2, calypso:1 } },
+    { text:"😎 单飞型，自己玩自己的", scores:{ muffin:2, rusty:1 } }
+  ]},
+  { q:"玩游戏时你最常？", options:[
+    { text:"👑 当游戏规则的发明者", scores:{ bluey:2, muffin:1 } },
+    { text:"🤝 配合大家玩", scores:{ bingo:2, chloe:1 } },
+    { text:"🧠 想出最聪明的办法", scores:{ snickers:2, mackenzie:1 } },
+    { text:"💪 直接动手干", scores:{ rusty:2, winton:1 } }
+  ]},
+  { q:"你最想要什么超能力？", options:[
+    { text:"✨ 无限想象力", scores:{ bluey:2, bingo:1 } },
+    { text:"🚀 永远跑不完的体力", scores:{ rusty:2, mackenzie:1 } },
+    { text:"📖 什么都知道", scores:{ snickers:2, calypso:1 } },
+    { text:"💖 让所有人都开心", scores:{ chilli:2, chloe:1 } }
+  ]},
+  { q:"你的小缺点是？", options:[
+    { text:"😤 偶尔有点任性", scores:{ muffin:2, bluey:1 } },
+    { text:"😰 偶尔有点自我怀疑", scores:{ bingo:2, mackenzie:1 } },
+    { text:"😜 偶尔想偷懒", scores:{ bandit:2, winton:1 } },
+    { text:"🙊 偶尔太强势", scores:{ bluey:2, trixie:1 } }
+  ]}
+];
+
+const personalityResults = {
+  bluey: { name:"Bluey 布鲁伊", desc:"你是想象力满满的小领导！总有好玩的主意，能把任何事变成游戏。记得偶尔也听听别人的想法哦～", color:"#3DA5E0" },
+  bingo: { name:"Bingo 宾果", desc:"你是温柔有创造力的小甜心！敏感细腻，懂得体贴别人。你的小宇宙很丰富，要相信自己～", color:"#F4A261" },
+  bandit: { name:"Bandit 班迪特", desc:"你是爱玩又超会宠娃的「大孩子」！偶尔想偷懒，但对孩子/朋友全心投入。你是大家的好玩伴～", color:"#3DA5E0" },
+  chilli: { name:"Chilli 奇莉", desc:"你是温柔智慧又靠谱的人！有原则也有耐心，懂得平衡规则和爱。你是大家的精神支柱～", color:"#F4A261" },
+  muffin: { name:"Muffin 玛芬", desc:"你是活力四射的小旋风！有主见、敢表达，偶尔任性但超可爱。记得学会分享哦～", color:"#3DA5E0" },
+  mackenzie: { name:"Mackenzie 麦肯齐", desc:"你聪明又有点小害羞！观察力强，想象力丰富，是值得深交的好朋友～", color:"#2D3142" },
+  snickers: { name:"Snickers 斯尼克", desc:"你是爱科学的小学霸！踏实、聪明、有钻研精神。腿再短也能跑出自己的速度～", color:"#8B4513" },
+  rusty: { name:"Rusty 罗思琪", desc:"你是懂事又热心的小担当！纪律性强、爱运动，懂得照顾别人。你是最靠谱的朋友～", color:"#3B2F2F" },
+  indy: { name:"Indy 印第", desc:"你是优雅温柔的小艺术家！慢慢来、有耐心，自带仙气～", color:"#D4A574" },
+  calypso: { name:"Calypso 卡吕普索", desc:"你是温柔智慧的老师型！善于引导别人，是大家信赖的「大朋友」～", color:"#5BC0EB" },
+  chloe: { name:"Chloe 克洛伊", desc:"你是友善随和的好朋友！爱玩、好相处，总能和大家打成一片～", color:"#2D3142" },
+  winton: { name:"Winton 温顿", desc:"你是憨厚慢热的小可爱！跑得不快但很可靠，懂得享受自己的节奏～", color:"#A0522D" },
+  trixie: { name:"Trixie 特里克西", desc:"你能干、有主见、护犊子！是家里的「硬核担当」，外表强势内心温暖～", color:"#F4A261" },
+  socks: { name:"Socks 袜子", desc:"你还是个可爱的小宝宝！正在学走路学说话，对世界充满好奇～", color:"#3DA5E0" }
+};
+
+let pqCurrent = 0;
+let pqScores = {};
+
+function renderPersonalityQuiz() {
+  const el = document.getElementById('personalityQuiz');
+  if (pqCurrent === 0) pqScores = {};
+  if (pqCurrent >= personalityQuestions.length) {
+    let maxScore = 0, winner = 'bluey';
+    Object.keys(pqScores).forEach(k => { if (pqScores[k] > maxScore) { maxScore = pqScores[k]; winner = k; } });
+    const r = personalityResults[winner] || personalityResults.bluey;
+    const c = getCharacter(winner) || getCharacter('bluey');
+    el.innerHTML =
+      '<div class="text-center">' +
+        '<div class="text-2xl font-baloo font-bold text-[#5A6072] mb-2">你的结果是...</div>' +
+        '<div class="result-avatar inline-block mb-4">' + charImageHTML(c, 'result') + '</div>' +
+        '<div class="font-baloo font-extrabold text-4xl mb-2" style="color:' + r.color + '">' + r.name + '</div>' +
+        '<div class="bg-[#FFF8E7] rounded-2xl p-4 mt-4 text-[#5A6072] text-base leading-relaxed">' + r.desc + '</div>' +
+        '<button id="pqRetry" class="mt-6 bg-[#3DA5E0] hover:bg-[#1E7BB8] text-white font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:scale-105">🔄 再测一次</button>' +
+      '</div>';
+    loadAllCharImages(el);
+    document.getElementById('pqRetry').addEventListener('click', function() { pqCurrent = 0; pqScores = {}; renderPersonalityQuiz(); });
+    return;
+  }
+
+  const q = personalityQuestions[pqCurrent];
+  const progress = (pqCurrent / personalityQuestions.length) * 100;
+  el.innerHTML =
+    '<div class="mb-4">' +
+      '<div class="flex justify-between text-sm text-[#5A6072] mb-2"><span>第 ' + (pqCurrent+1) + ' / ' + personalityQuestions.length + ' 题</span><span>🐾</span></div>' +
+      '<div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-[#3DA5E0] rounded-full transition-all duration-500" style="width:' + progress + '%"></div></div>' +
+    '</div>' +
+    '<div class="font-baloo font-extrabold text-2xl text-[#2D3142] mb-6 text-center">' + q.q + '</div>' +
+    '<div class="space-y-3">' +
+      q.options.map((opt, i) => {
+        const parts = opt.text.split(' ');
+        const icon = parts[0];
+        const rest = parts.slice(1).join(' ');
+        return '<div class="quiz-option bg-white border-2 border-gray-200 rounded-2xl p-4 flex items-center gap-3 font-semibold text-[#2D3142]" data-idx="' + i + '"><span class="text-2xl">' + icon + '</span><span>' + rest + '</span></div>';
+      }).join('') +
+    '</div>';
+  el.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const idx = parseInt(opt.dataset.idx);
+      const scores = q.options[idx].scores;
+      Object.keys(scores).forEach(k => { pqScores[k] = (pqScores[k]||0) + scores[k]; });
+      pqCurrent++;
+      renderPersonalityQuiz();
+    });
+  });
+}
+
+// ====================== 趣味问答 ======================
+const triviaQuestions = [
+  { q:"Bluey 和她的家人是什么犬种？", options:["澳洲牧牛犬","金毛寻回犬","边境牧羊犬","拉布拉多"], answer:0,
+    explain:"Heeler 一家都是澳洲牧牛犬（Australian Cattle Dog），蓝色被毛的叫蓝跟趾，红色被毛的叫红跟趾。" },
+  { q:"Bingo 是 Bluey 的什么人？", options:["双胞胎妹妹","姐姐","小妹妹","堂妹"], answer:2,
+    explain:"Bingo 是 Bluey 的小妹妹，4-5岁，红色跟趾，比 Bluey 小两岁左右。" },
+  { q:"爸爸 Bandit 的职业是？", options:["考古学家","老师","飞行员","厨师"], answer:0,
+    explain:"Bandit 是考古学家，经常被孩子们拉去玩「挖骨头」之类的游戏。" },
+  { q:"Muffin 和 Socks 是 Bluey 的？", options:["亲妹妹","堂姐妹","邻居","同学"], answer:1,
+    explain:"Muffin 和 Socks 是 Stripe（Bandit 弟弟）和 Trixie 的女儿，是 Bluey 的堂姐妹。" },
+  { q:"以下哪种犬以「跟趾」（Heeler）著称？", options:["澳洲牧牛犬","阿富汗猎犬","博美犬","哈巴狗"], answer:0,
+    explain:"澳洲牧牛犬因驱赶牛群时会咬牛的脚跟而得名 Heeler（跟趾）。" },
+  { q:"边境牧羊犬（Mackenzie 的品种）以什么著称？", options:["智商第一","跑得最快","体型最小","寿命最长"], answer:0,
+    explain:"边境牧羊犬被公认为犬种智商第一名，能记住上百个词汇。" },
+  { q:"Calypso 老师是什么犬种？", options:["澳洲牧羊犬","腊肠犬","斑点狗","贵宾犬"], answer:0,
+    explain:"Calypso 是澳洲牧羊犬（Australian Shepherd），温柔智慧，是 Bluey 班级的老师。" },
+  { q:"Jean-Luc 是 Bluey 在哪里认识的朋友？", options:["露营时","学校里","邻居","超市"], answer:0,
+    explain:"Jean-Luc 是 Bluey 露营时认识的法国裔加拿大朋友，《露营》是动画封神的一集。" }
+];
+
+let tqCurrent = 0;
+let tqScore = 0;
+let tqAnswered = false;
+
+function renderTriviaQuiz() {
+  const el = document.getElementById('triviaQuiz');
+  if (tqCurrent >= triviaQuestions.length) {
+    const total = triviaQuestions.length;
+    let badge = '';
+    if (tqScore === total) badge = '🏆 满分！你是布鲁伊铁粉！';
+    else if (tqScore >= total*0.7) badge = '🎉 很棒！你超懂布鲁伊！';
+    else if (tqScore >= total*0.4) badge = '👍 不错，再接再厉！';
+    else badge = '🐾 没关系，多看看动画就好啦！';
+    el.innerHTML =
+      '<div class="text-center">' +
+        '<div class="text-6xl mb-3">' + (tqScore === total ? '🏆' : tqScore >= total*0.7 ? '🎉' : '🐾') + '</div>' +
+        '<div class="font-baloo font-extrabold text-4xl text-[#2D3142] mb-2">答对 ' + tqScore + ' / ' + total + ' 题</div>' +
+        '<div class="text-xl text-[#F4A261] font-bold mb-6">' + badge + '</div>' +
+        '<button id="tqRetry" class="bg-[#F4A261] hover:bg-[#E07A1F] text-white font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:scale-105">🔄 再来一轮</button>' +
+      '</div>';
+    document.getElementById('tqRetry').addEventListener('click', function() { tqCurrent = 0; tqScore = 0; tqAnswered = false; renderTriviaQuiz(); });
+    return;
+  }
+
+  const q = triviaQuestions[tqCurrent];
+  const progress = (tqCurrent / triviaQuestions.length) * 100;
+  tqAnswered = false;
+  el.innerHTML =
+    '<div class="mb-4">' +
+      '<div class="flex justify-between text-sm text-[#5A6072] mb-2"><span>第 ' + (tqCurrent+1) + ' / ' + triviaQuestions.length + ' 题</span><span>当前得分：' + tqScore + '</span></div>' +
+      '<div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-[#F4A261] rounded-full transition-all duration-500" style="width:' + progress + '%"></div></div>' +
+    '</div>' +
+    '<div class="font-baloo font-extrabold text-2xl text-[#2D3142] mb-6">' + q.q + '</div>' +
+    '<div class="space-y-3" id="triviaOptions">' +
+      q.options.map((opt, i) => '<div class="quiz-option bg-white border-2 border-gray-200 rounded-2xl p-4 font-semibold text-[#2D3142]" data-idx="' + i + '"><span class="inline-block w-7 h-7 rounded-full bg-[#3DA5E0]/20 text-[#1E7BB8] font-bold text-center leading-7 mr-2">' + String.fromCharCode(65+i) + '</span>' + opt + '</div>').join('') +
+    '</div>' +
+    '<div id="triviaExplain" class="hidden mt-4 bg-[#FFF8E7] rounded-2xl p-4 text-[#5A6072]"></div>' +
+    '<button id="tqNext" class="hidden mt-4 w-full bg-[#3DA5E0] hover:bg-[#1E7BB8] text-white font-bold py-3 rounded-full shadow-lg transition">' + (tqCurrent === triviaQuestions.length-1 ? '查看结果 →' : '下一题 →') + '</button>';
+
+  el.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      if (tqAnswered) return;
+      tqAnswered = true;
+      const idx = parseInt(opt.dataset.idx);
+      const correct = q.answer;
+      el.querySelectorAll('.quiz-option').forEach((o, i) => {
+        if (i === correct) o.classList.add('correct');
+        else if (i === idx) o.classList.add('wrong');
+        o.style.pointerEvents = 'none';
+      });
+      if (idx === correct) tqScore++;
+      const exp = document.getElementById('triviaExplain');
+      exp.classList.remove('hidden');
+      exp.innerHTML = (idx === correct ? '✅ 答对啦！' : '❌ 答错啦。') + '<br><b>解析：</b>' + q.explain;
+      document.getElementById('tqNext').classList.remove('hidden');
+    });
+  });
+  const nextBtn = document.getElementById('tqNext');
+  if (nextBtn) nextBtn.addEventListener('click', function() { tqCurrent++; renderTriviaQuiz(); });
+}
+
+// ====================== 搜索 ======================
+document.getElementById('searchInput').addEventListener('input', function(e) { renderCards(e.target.value); });
+
+// ====================== 滚动渐入 ======================
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ====================== ESC 关闭modal ======================
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeDetail();
+});
+
+// ====================== 故事课堂 ======================
+var storyActiveTheme = "all";
+var storyReaderId = null;
+var storyReaderList = [];
+
+function renderStoryChips() {
+  var container = document.getElementById('storyChips');
+  container.innerHTML = storyThemes.map(function(t) {
+    var isActive = t.id === storyActiveTheme;
+    var bg = isActive ? t.color : 'white';
+    var color = isActive ? 'white' : '#5A6072';
+    var border = isActive ? 'none' : '2px solid ' + t.color + '33';
+    return '<button class="story-chip px-4 py-2 rounded-full text-sm font-bold transition transform hover:scale-105" ' +
+      'data-theme="' + t.id + '" style="background:' + bg + ';color:' + color + ';border:' + border + '">' +
+      t.label + '</button>';
+  }).join('');
+  container.querySelectorAll('.story-chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      storyActiveTheme = this.dataset.theme;
+      if (storyReaderId) { closeStoryReader(); }
+      renderStoryChips();
+      renderStoryCards();
+    });
+  });
+}
+
+function getFilteredStories() {
+  if (storyActiveTheme === "all") return stories;
+  return stories.filter(function(s) { return s.themes.indexOf(storyActiveTheme) >= 0; });
+}
+
+function getThemeLabel(themeId) {
+  var t = storyThemes.find(function(x) { return x.id === themeId; });
+  return t ? t : { label: "", color: "#888" };
+}
+
+function renderStoryCards() {
+  var grid = document.getElementById('storyGrid');
+  var filtered = getFilteredStories();
+  grid.innerHTML = filtered.map(function(s, i) {
+    var themeObj = getThemeLabel(s.themes[0]);
+    var ratingBadge = s.imdbRating > 0 ?
+      '<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:#1D9E75">IMDB ' + s.imdbRating + '</span>' : '';
+    var charAvatars = s.characterIds.slice(0, 4).map(function(cid) {
+      var ch = getCharacter(cid);
+      if (!ch) return '';
+      var breed = getBreed(ch.breedId);
+      var c = ch.isHeeler ? (ch.color === 'red' ? '#F4A261' : '#3DA5E0') : (breed ? breed.color : '#888');
+      return '<div class="char-img-wrap inline-block" data-char-id="' + cid + '" ' +
+        'style="width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid ' + c + ';margin-right:-6px;position:relative;background:#f0f0f0">' +
+        '<svg viewBox="0 0 28 28" style="width:100%;height:100%"><circle cx="14" cy="14" r="14" fill="' + c + '22"/><circle cx="14" cy="11" r="4" fill="' + c + '"/><ellipse cx="14" cy="20" rx="6" ry="4" fill="' + c + '"/></svg>' +
+        '</div>';
+    }).join('');
+    return '<div class="story-card bg-white rounded-2xl p-4 shadow-sm cursor-pointer transition-all hover:shadow-lg hover:-translate-y-1" ' +
+      'data-story-id="' + s.id + '" style="animation: fadeInUp 0.4s ease ' + (i * 0.06) + 's both;">' +
+      '<div class="flex justify-between items-start mb-2">' +
+        '<div class="flex items-center gap-2">' +
+          '<span class="text-xs text-[#888]">S' + s.season + 'E' + s.episode + '</span>' +
+          ratingBadge +
+        '</div>' +
+        '<span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:' + themeObj.color + '22;color:' + themeObj.color + '">' + themeObj.label + '</span>' +
+      '</div>' +
+      '<div class="font-baloo font-bold text-lg text-[#2D3142] mb-1">' + s.title + '</div>' +
+      '<div class="text-sm text-[#5A6072] mb-2">' + s.titleCn + '</div>' +
+      '<div class="text-xs text-[#888] line-clamp-2 mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + s.summary + '</div>' +
+      '<div class="flex items-center justify-between">' +
+        '<div class="flex items-center">' + charAvatars + '</div>' +
+        '<span class="text-xs text-[#1D9E75] font-bold">阅读 →</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  loadAllCharImages(grid);
+  grid.querySelectorAll('.story-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      openStoryReader(this.dataset.storyId);
+    });
+  });
+}
+
+function openStoryReader(storyId) {
+  storyReaderList = getFilteredStories();
+  storyReaderId = storyId;
+  document.getElementById('storyListView').classList.add('hidden');
+  var reader = document.getElementById('storyReader');
+  reader.classList.remove('hidden');
+  renderStoryReader();
+  reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeStoryReader() {
+  storyReaderId = null;
+  storyReaderList = [];
+  document.getElementById('storyReader').classList.add('hidden');
+  document.getElementById('storyListView').classList.remove('hidden');
+  document.getElementById('storyGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function navigateStory(dir) {
+  var idx = storyReaderList.findIndex(function(s) { return s.id === storyReaderId; });
+  if (idx < 0) return;
+  var newIdx = idx + dir;
+  if (newIdx < 0) newIdx = storyReaderList.length - 1;
+  if (newIdx >= storyReaderList.length) newIdx = 0;
+  storyReaderId = storyReaderList[newIdx].id;
+  renderStoryReader();
+}
+
+function renderStoryReader() {
+  var container = document.getElementById('storyReader');
+  var s = stories.find(function(x) { return x.id === storyReaderId; });
+  if (!s) { container.innerHTML = ''; return; }
+  var idx = storyReaderList.findIndex(function(x) { return x.id === storyReaderId; });
+  var total = storyReaderList.length;
+  var themeTags = s.themes.map(function(tid) {
+    var t = getThemeLabel(tid);
+    return '<span class="px-3 py-1 rounded-full text-xs font-bold" style="background:' + t.color + '22;color:' + t.color + '">' + t.label + '</span>';
+  }).join('');
+  var ratingBadge = s.imdbRating > 0 ?
+    '<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:#1D9E75">IMDB ' + s.imdbRating + '</span>' : '';
+  var charList = s.characterIds.map(function(cid) {
+    var ch = getCharacter(cid);
+    if (!ch) return '';
+    var breed = getBreed(ch.breedId);
+    var c = ch.isHeeler ? (ch.color === 'red' ? '#F4A261' : '#3DA5E0') : (breed ? breed.color : '#888');
+    return '<div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition" data-jump-char="' + cid + '">' +
+      '<div class="char-img-wrap" data-char-id="' + cid + '" style="width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid ' + c + ';position:relative;background:#f0f0f0">' +
+        '<svg viewBox="0 0 36 36" style="width:100%;height:100%"><circle cx="18" cy="18" r="18" fill="' + c + '22"/><circle cx="18" cy="14" r="6" fill="' + c + '"/><ellipse cx="18" cy="26" rx="8" ry="6" fill="' + c + '"/></svg>' +
+      '</div>' +
+      '<span class="text-sm text-[#5A6072]">' + (ch.nameCn || ch.name) + '</span>' +
+    '</div>';
+  }).join('');
+  var discussionList = s.discussion.map(function(q) {
+    return '<li class="text-sm text-[#0C447C] mb-2">' + q + '</li>';
+  }).join('');
+  var dots = storyReaderList.map(function(story, i) {
+    var isActive = i === idx;
+    return '<button class="story-dot transition-all" data-dot-idx="' + i + '" style="width:' + (isActive ? '24px' : '8px') + ';height:8px;border-radius:4px;background:' + (isActive ? '#1D9E75' : 'rgba(136,135,128,0.4)') + ';border:none;cursor:pointer;padding:0;flex-shrink:0;"></button>';
+  }).join('');
+  container.innerHTML =
+    '<div class="max-w-3xl mx-auto" style="animation: fadeInUp 0.4s ease;">' +
+      '<div class="flex items-center justify-between mb-6">' +
+        '<button id="storyBackBtn" class="flex items-center gap-2 text-[#5A6072] hover:text-[#2D3142] transition font-bold text-sm bg-white rounded-full px-4 py-2 shadow-sm">' +
+          '<span class="text-lg">←</span> 返回列表' +
+        '</button>' +
+        '<span class="text-sm text-[#888] font-bold">' + (idx + 1) + ' / ' + total + '</span>' +
+      '</div>' +
+      '<div class="bg-white rounded-3xl shadow-xl overflow-hidden">' +
+        '<div class="px-6 py-5 flex items-center justify-between flex-wrap gap-3" style="background:linear-gradient(135deg,#1D9E75,#0F6E56)">' +
+          '<div class="flex items-center gap-3 flex-wrap">' +
+            '<span class="font-baloo font-extrabold text-2xl text-white">' + s.title + '</span>' +
+            '<span class="text-sm text-white/80">S' + s.season + 'E' + s.episode + '</span>' +
+            ratingBadge +
+          '</div>' +
+          '<div class="flex flex-wrap gap-2 justify-end">' + themeTags + '</div>' +
+        '</div>' +
+        '<div class="px-6 py-5">' +
+          '<div class="text-lg text-[#5A6072] mb-4 font-baloo">' + s.titleCn + '</div>' +
+          '<div class="flex flex-wrap gap-3 mb-5 pb-5 border-b border-gray-100">' + charList + '</div>' +
+          '<div class="bg-[#F8F9FA] rounded-xl p-4 mb-4">' +
+            '<div class="font-baloo font-bold text-[#2D3142] mb-2">📺 故事简介</div>' +
+            '<p class="text-sm text-[#5A6072] leading-7">' + s.summary + '</p>' +
+          '</div>' +
+          '<div class="rounded-xl p-4 mb-4" style="background:#FAEEDA;border-left:4px solid #EF9F27;">' +
+            '<div class="font-baloo font-bold text-[#854F0B] mb-2">💡 引导启示</div>' +
+            '<p class="text-sm text-[#633806] leading-6">' + s.lesson + '</p>' +
+          '</div>' +
+          '<div class="rounded-xl p-4" style="background:#E6F1FB;">' +
+            '<div class="font-baloo font-bold text-[#0C447C] mb-3">💬 亲子讨论</div>' +
+            '<ul class="list-none space-y-1">' + discussionList + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex items-center justify-between mt-6 px-2">' +
+        '<button id="storyPrevBtn" class="flex items-center justify-center w-14 h-14 rounded-full bg-white shadow-md hover:shadow-lg transition hover:-translate-y-0.5 text-[#1D9E75] text-2xl font-bold">←</button>' +
+        '<div class="flex items-center gap-2 flex-wrap justify-center max-w-[70%]">' + dots + '</div>' +
+        '<button id="storyNextBtn" class="flex items-center justify-center w-14 h-14 rounded-full bg-white shadow-md hover:shadow-lg transition hover:-translate-y-0.5 text-[#1D9E75] text-2xl font-bold">→</button>' +
+      '</div>' +
+    '</div>';
+  loadAllCharImages(container);
+  document.getElementById('storyBackBtn').addEventListener('click', closeStoryReader);
+  document.getElementById('storyPrevBtn').addEventListener('click', function() { navigateStory(-1); });
+  document.getElementById('storyNextBtn').addEventListener('click', function() { navigateStory(1); });
+  container.querySelectorAll('.story-dot').forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      storyReaderId = storyReaderList[parseInt(this.dataset.dotIdx)].id;
+      renderStoryReader();
+    });
+  });
+  container.querySelectorAll('[data-jump-char]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      showDetail(this.dataset.jumpChar);
+    });
+  });
+}
+
+function expandStory(storyId) {
+  storyActiveTheme = "all";
+  switchTab('stories');
+  renderStoryChips();
+  renderStoryCards();
+  openStoryReader(storyId);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (!storyReaderId) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); navigateStory(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); navigateStory(1); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeStoryReader(); }
+});
+
+// ====================== 导航 Tab 切换 ======================
+function switchTab(tabId) {
+  // 隐藏所有 section
+  document.querySelectorAll('.tab-section').forEach(function(s) { s.classList.remove('active'); });
+  // 显示目标 section
+  var target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  // 更新导航高亮
+  document.querySelectorAll('.nav-tab').forEach(function(t) {
+    var isActive = t.dataset.tab === tabId;
+    t.classList.toggle('active', isActive);
+    var color = t.getAttribute('color') || '#3DA5E0';
+    if (isActive) {
+      t.style.background = color;
+      t.style.color = 'white';
+    } else {
+      t.style.background = '';
+      t.style.color = '';
+    }
+  });
+  // 滚动到导航栏下方
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 绑定导航点击
+document.querySelectorAll('.nav-tab').forEach(function(tab) {
+  tab.addEventListener('click', function(e) {
+    e.preventDefault();
+    switchTab(this.dataset.tab);
+  });
+});
+
+// 绑定首页按钮跳转
+document.querySelectorAll('.nav-jump').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    switchTab(this.dataset.tab);
+  });
+});
+
+// ====================== 初始化 ======================
+renderBreedChips();
+renderCards();
+renderFamilyTree();
+renderStoryChips();
+renderStoryCards();
+renderBreedEncyclopedia();
+renderPersonalityQuiz();
+renderTriviaQuiz();
+loadHeroImages();
+// 初始化导航高亮 — 首页
+var initTab = document.querySelector('.nav-tab.active');
+if (initTab) {
+  initTab.style.background = initTab.getAttribute('color') || '#3DA5E0';
+  initTab.style.color = 'white';
+}
+</script>
+</body>
+</html>

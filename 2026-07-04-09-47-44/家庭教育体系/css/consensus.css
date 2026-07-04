@@ -1,0 +1,15 @@
+/* ===== Consensus Grid ===== */
+.consensus-progress{text-align:center;margin-bottom:24px;font-size:15px;color:var(--text-secondary)}
+.consensus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
+.consensus-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;transition:all .25s;position:relative}
+.consensus-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.consensus-card.agreed{border-color:var(--success);background:var(--success-light)}
+.consensus-card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--tag-bg);margin-bottom:12px}
+.consensus-card-icon svg{width:20px;height:20px;color:var(--accent)}
+.consensus-card h4{font-size:16px;margin-bottom:6px}
+.consensus-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+.consensus-toggle{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--text-secondary)}
+.toggle-switch{width:44px;height:26px;border-radius:13px;background:var(--border);cursor:pointer;transition:background .3s;position:relative;flex-shrink:0}
+.toggle-switch.on{background:var(--success)}
+.toggle-switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle-switch.on::after{transform:translateX(18px)}

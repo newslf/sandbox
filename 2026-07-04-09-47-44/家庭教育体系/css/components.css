@@ -1,0 +1,20 @@
+/* ===== Mantra ===== */
+.mantra-wrap{max-width:700px;margin:0 auto}
+.mantra-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.mantra-card{padding:24px;border-radius:var(--radius);background:var(--accent);color:#fff;font-size:17px;font-weight:700;line-height:1.45;text-align:center;transition:transform .2s;cursor:default}
+.mantra-card:hover{transform:scale(1.03)}
+.mantra-copy-btn{display:flex;align-items:center;gap:6px;margin:0 auto;padding:10px 28px;border-radius:8px;font-size:14px;font-weight:600;background:var(--card-bg);color:var(--text);border:2px solid var(--border);transition:all .2s}
+.mantra-copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mantra-copy-btn.copied{border-color:var(--success);color:var(--success);background:var(--success-light)}
+
+/* ===== Footer ===== */
+.footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted)}
+.footer-actions{display:flex;gap:12px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+
+/* ===== Modal ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card-bg);border-radius:var(--radius);padding:32px;max-width:380px;width:90%;text-align:center;box-shadow:var(--shadow-lg)}
+.modal-box h3{font-size:18px;margin-bottom:12px;color:var(--text)}
+.modal-box p{font-size:14px;color:var(--text-secondary);margin-bottom:24px}
+.modal-actions{display:flex;gap:12px;justify-content:center}

@@ -1,0 +1,2681 @@
+[
+  {
+    "id": "alfie",
+    "file": "alfie.png",
+    "size_kb": 156.7,
+    "valid": true,
+    "error": null,
+    "w": 350,
+    "h": 671,
+    "mode": "RGBA",
+    "aspect": 0.52,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 46.3
+      },
+      {
+        "rgb": [
+          130,
+          99,
+          82
+        ],
+        "hex": "#826352",
+        "pct": 11.5
+      },
+      {
+        "rgb": [
+          72,
+          71,
+          180
+        ],
+        "hex": "#4847b4",
+        "pct": 6.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "暖棕色",
+      "蓝色系"
+    ]
+  },
+  {
+    "id": "bandit",
+    "file": "bandit.png",
+    "size_kb": 33.9,
+    "valid": true,
+    "error": null,
+    "w": 167,
+    "h": 204,
+    "mode": "RGBA",
+    "aspect": 0.82,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          103,
+          203,
+          255
+        ],
+        "hex": "#67cbff",
+        "pct": 55.0
+      },
+      {
+        "rgb": [
+          133,
+          185,
+          231
+        ],
+        "hex": "#85b9e7",
+        "pct": 5.8
+      },
+      {
+        "rgb": [
+          10,
+          13,
+          20
+        ],
+        "hex": "#0a0d14",
+        "pct": 4.9
+      }
+    ],
+    "color_class": [
+      "蓝色系",
+      "蓝色系",
+      "深灰色/黑色"
+    ]
+  },
+  {
+    "id": "bella",
+    "file": "bella.png",
+    "size_kb": 1052.3,
+    "valid": true,
+    "error": null,
+    "w": 832,
+    "h": 1216,
+    "mode": "RGB",
+    "aspect": 0.68,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          252,
+          249,
+          235
+        ],
+        "hex": "#fcf9eb",
+        "pct": 20.8
+      },
+      {
+        "rgb": [
+          252,
+          249,
+          236
+        ],
+        "hex": "#fcf9ec",
+        "pct": 13.1
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "hex": "#fefefe",
+        "pct": 11.6
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "bentley",
+    "file": "bentley.png",
+    "size_kb": 254.2,
+    "valid": true,
+    "error": null,
+    "w": 555,
+    "h": 599,
+    "mode": "RGBA",
+    "aspect": 0.93,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 30.8
+      },
+      {
+        "rgb": [
+          148,
+          72,
+          45
+        ],
+        "hex": "#94482d",
+        "pct": 11.2
+      },
+      {
+        "rgb": [
+          239,
+          241,
+          232
+        ],
+        "hex": "#eff1e8",
+        "pct": 7.6
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "棕褐色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "bingo",
+    "file": "bingo.png",
+    "size_kb": 22.9,
+    "valid": true,
+    "error": null,
+    "w": 130,
+    "h": 149,
+    "mode": "RGBA",
+    "aspect": 0.87,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 48.6
+      },
+      {
+        "rgb": [
+          240,
+          186,
+          129
+        ],
+        "hex": "#f0ba81",
+        "pct": 5.6
+      },
+      {
+        "rgb": [
+          253,
+          247,
+          223
+        ],
+        "hex": "#fdf7df",
+        "pct": 5.1
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "bluey",
+    "file": "bluey.png",
+    "size_kb": 22.8,
+    "valid": true,
+    "error": null,
+    "w": 129,
+    "h": 175,
+    "mode": "RGBA",
+    "aspect": 0.74,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 57.2
+      },
+      {
+        "rgb": [
+          150,
+          198,
+          225
+        ],
+        "hex": "#96c6e1",
+        "pct": 5.0
+      },
+      {
+        "rgb": [
+          75,
+          78,
+          90
+        ],
+        "hex": "#4b4e5a",
+        "pct": 4.7
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "蓝色系",
+      "深灰色/黑色"
+    ]
+  },
+  {
+    "id": "bob",
+    "file": "bob.png",
+    "size_kb": 39.6,
+    "valid": true,
+    "error": null,
+    "w": 205,
+    "h": 321,
+    "mode": "RGBA",
+    "aspect": 0.64,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          251,
+          251,
+          251
+        ],
+        "hex": "#fbfbfb",
+        "pct": 30.6
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 26.3
+      },
+      {
+        "rgb": [
+          181,
+          190,
+          205
+        ],
+        "hex": "#b5becd",
+        "pct": 9.9
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "灰色"
+    ]
+  },
+  {
+    "id": "brandy",
+    "file": "brandy.png",
+    "size_kb": 39.0,
+    "valid": true,
+    "error": null,
+    "w": 192,
+    "h": 271,
+    "mode": "RGBA",
+    "aspect": 0.71,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 57.1
+      },
+      {
+        "rgb": [
+          255,
+          251,
+          232
+        ],
+        "hex": "#fffbe8",
+        "pct": 6.9
+      },
+      {
+        "rgb": [
+          249,
+          174,
+          112
+        ],
+        "hex": "#f9ae70",
+        "pct": 6.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "buddy",
+    "file": "buddy.png",
+    "size_kb": 286.1,
+    "valid": true,
+    "error": null,
+    "w": 579,
+    "h": 658,
+    "mode": "RGBA",
+    "aspect": 0.88,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 33.4
+      },
+      {
+        "rgb": [
+          236,
+          212,
+          140
+        ],
+        "hex": "#ecd48c",
+        "pct": 10.5
+      },
+      {
+        "rgb": [
+          254,
+          253,
+          252
+        ],
+        "hex": "#fefdfc",
+        "pct": 9.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "busker",
+    "file": "busker.png",
+    "size_kb": 238.6,
+    "valid": true,
+    "error": null,
+    "w": 545,
+    "h": 656,
+    "mode": "RGBA",
+    "aspect": 0.83,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 47.2
+      },
+      {
+        "rgb": [
+          155,
+          59,
+          26
+        ],
+        "hex": "#9b3b1a",
+        "pct": 6.7
+      },
+      {
+        "rgb": [
+          253,
+          254,
+          253
+        ],
+        "hex": "#fdfefd",
+        "pct": 6.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "棕褐色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "calypso",
+    "file": "calypso.png",
+    "size_kb": 215.6,
+    "valid": true,
+    "error": null,
+    "w": 529,
+    "h": 667,
+    "mode": "RGBA",
+    "aspect": 0.79,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 50.8
+      },
+      {
+        "rgb": [
+          236,
+          182,
+          100
+        ],
+        "hex": "#ecb664",
+        "pct": 6.1
+      },
+      {
+        "rgb": [
+          136,
+          140,
+          153
+        ],
+        "hex": "#888c99",
+        "pct": 5.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "灰色"
+    ]
+  },
+  {
+    "id": "captain",
+    "file": "captain.png",
+    "size_kb": 188.3,
+    "valid": true,
+    "error": null,
+    "w": 525,
+    "h": 639,
+    "mode": "RGBA",
+    "aspect": 0.82,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 50.1
+      },
+      {
+        "rgb": [
+          150,
+          102,
+          77
+        ],
+        "hex": "#96664d",
+        "pct": 9.9
+      },
+      {
+        "rgb": [
+          236,
+          232,
+          224
+        ],
+        "hex": "#ece8e0",
+        "pct": 6.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "暖棕色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "chilli",
+    "file": "chilli.png",
+    "size_kb": 26.9,
+    "valid": true,
+    "error": null,
+    "w": 119,
+    "h": 211,
+    "mode": "RGBA",
+    "aspect": 0.56,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          103,
+          203,
+          255
+        ],
+        "hex": "#67cbff",
+        "pct": 53.9
+      },
+      {
+        "rgb": [
+          255,
+          250,
+          218
+        ],
+        "hex": "#fffada",
+        "pct": 6.6
+      },
+      {
+        "rgb": [
+          250,
+          175,
+          111
+        ],
+        "hex": "#faaf6f",
+        "pct": 6.3
+      }
+    ],
+    "color_class": [
+      "蓝色系",
+      "橙色/金黄",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "chloe",
+    "file": "chloe.png",
+    "size_kb": 15.9,
+    "valid": true,
+    "error": null,
+    "w": 131,
+    "h": 167,
+    "mode": "RGBA",
+    "aspect": 0.78,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 55.2
+      },
+      {
+        "rgb": [
+          247,
+          248,
+          244
+        ],
+        "hex": "#f7f8f4",
+        "pct": 6.5
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "hex": "#fefefe",
+        "pct": 4.0
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "chris",
+    "file": "chris.png",
+    "size_kb": 24.1,
+    "valid": true,
+    "error": null,
+    "w": 147,
+    "h": 199,
+    "mode": "RGBA",
+    "aspect": 0.74,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          103,
+          203,
+          255
+        ],
+        "hex": "#67cbff",
+        "pct": 63.2
+      },
+      {
+        "rgb": [
+          206,
+          211,
+          233
+        ],
+        "hex": "#ced3e9",
+        "pct": 7.6
+      },
+      {
+        "rgb": [
+          148,
+          164,
+          212
+        ],
+        "hex": "#94a4d4",
+        "pct": 7.2
+      }
+    ],
+    "color_class": [
+      "蓝色系",
+      "白色/浅灰",
+      "蓝色系"
+    ]
+  },
+  {
+    "id": "chucky",
+    "file": "chucky.png",
+    "size_kb": 205.8,
+    "valid": true,
+    "error": null,
+    "w": 585,
+    "h": 744,
+    "mode": "RGBA",
+    "aspect": 0.79,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          230,
+          230,
+          230
+        ],
+        "hex": "#e6e6e6",
+        "pct": 47.5
+      },
+      {
+        "rgb": [
+          254,
+          235,
+          146
+        ],
+        "hex": "#feeb92",
+        "pct": 10.3
+      },
+      {
+        "rgb": [
+          239,
+          188,
+          107
+        ],
+        "hex": "#efbc6b",
+        "pct": 9.5
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "coco",
+    "file": "coco.png",
+    "size_kb": 18.9,
+    "valid": true,
+    "error": null,
+    "w": 121,
+    "h": 151,
+    "mode": "RGBA",
+    "aspect": 0.8,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 53.2
+      },
+      {
+        "rgb": [
+          241,
+          156,
+          189
+        ],
+        "hex": "#f19cbd",
+        "pct": 5.3
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "hex": "#fefefe",
+        "pct": 4.8
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "daisy",
+    "file": "daisy.png",
+    "size_kb": 261.0,
+    "valid": true,
+    "error": null,
+    "w": 516,
+    "h": 682,
+    "mode": "RGBA",
+    "aspect": 0.76,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 41.3
+      },
+      {
+        "rgb": [
+          252,
+          252,
+          252
+        ],
+        "hex": "#fcfcfc",
+        "pct": 8.2
+      },
+      {
+        "rgb": [
+          145,
+          108,
+          49
+        ],
+        "hex": "#916c31",
+        "pct": 7.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "暖棕色"
+    ]
+  },
+  {
+    "id": "doreen",
+    "file": "doreen.png",
+    "size_kb": 245.4,
+    "valid": true,
+    "error": null,
+    "w": 599,
+    "h": 874,
+    "mode": "RGBA",
+    "aspect": 0.69,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          230,
+          230,
+          230
+        ],
+        "hex": "#e6e6e6",
+        "pct": 29.3
+      },
+      {
+        "rgb": [
+          247,
+          248,
+          241
+        ],
+        "hex": "#f7f8f1",
+        "pct": 28.9
+      },
+      {
+        "rgb": [
+          179,
+          179,
+          181
+        ],
+        "hex": "#b3b3b5",
+        "pct": 8.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "灰色"
+    ]
+  },
+  {
+    "id": "dougie",
+    "file": "dougie.png",
+    "size_kb": 1013.7,
+    "valid": true,
+    "error": null,
+    "w": 832,
+    "h": 1216,
+    "mode": "RGB",
+    "aspect": 0.68,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          231,
+          231,
+          223
+        ],
+        "hex": "#e7e7df",
+        "pct": 12.0
+      },
+      {
+        "rgb": [
+          233,
+          232,
+          223
+        ],
+        "hex": "#e9e8df",
+        "pct": 10.4
+      },
+      {
+        "rgb": [
+          232,
+          232,
+          223
+        ],
+        "hex": "#e8e8df",
+        "pct": 9.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "frisky",
+    "file": "frisky.png",
+    "size_kb": 41.4,
+    "valid": true,
+    "error": null,
+    "w": 186,
+    "h": 285,
+    "mode": "RGBA",
+    "aspect": 0.65,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 50.6
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          243
+        ],
+        "hex": "#fefef3",
+        "pct": 9.2
+      },
+      {
+        "rgb": [
+          245,
+          185,
+          135
+        ],
+        "hex": "#f5b987",
+        "pct": 8.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "honey",
+    "file": "honey.png",
+    "size_kb": 23.3,
+    "valid": true,
+    "error": null,
+    "w": 117,
+    "h": 155,
+    "mode": "RGBA",
+    "aspect": 0.75,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 44.0
+      },
+      {
+        "rgb": [
+          253,
+          253,
+          253
+        ],
+        "hex": "#fdfdfd",
+        "pct": 5.8
+      },
+      {
+        "rgb": [
+          176,
+          150,
+          74
+        ],
+        "hex": "#b0964a",
+        "pct": 5.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "暖棕色"
+    ]
+  },
+  {
+    "id": "indy",
+    "file": "indy.png",
+    "size_kb": 25.9,
+    "valid": true,
+    "error": null,
+    "w": 125,
+    "h": 148,
+    "mode": "RGBA",
+    "aspect": 0.84,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 42.3
+      },
+      {
+        "rgb": [
+          238,
+          218,
+          156
+        ],
+        "hex": "#eeda9c",
+        "pct": 8.3
+      },
+      {
+        "rgb": [
+          198,
+          149,
+          92
+        ],
+        "hex": "#c6955c",
+        "pct": 6.1
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "红色/棕红"
+    ]
+  },
+  {
+    "id": "jack",
+    "file": "jack.png",
+    "size_kb": 165.9,
+    "valid": true,
+    "error": null,
+    "w": 525,
+    "h": 646,
+    "mode": "RGBA",
+    "aspect": 0.81,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 50.3
+      },
+      {
+        "rgb": [
+          247,
+          246,
+          228
+        ],
+        "hex": "#f7f6e4",
+        "pct": 11.8
+      },
+      {
+        "rgb": [
+          120,
+          80,
+          49
+        ],
+        "hex": "#785031",
+        "pct": 7.6
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "暖棕色"
+    ]
+  },
+  {
+    "id": "janelle",
+    "file": "janelle.png",
+    "size_kb": 188.4,
+    "valid": true,
+    "error": null,
+    "w": 543,
+    "h": 610,
+    "mode": "RGBA",
+    "aspect": 0.89,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 44.3
+      },
+      {
+        "rgb": [
+          252,
+          235,
+          179
+        ],
+        "hex": "#fcebb3",
+        "pct": 10.9
+      },
+      {
+        "rgb": [
+          155,
+          117,
+          250
+        ],
+        "hex": "#9b75fa",
+        "pct": 8.7
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "蓝灰色"
+    ]
+  },
+  {
+    "id": "jeanluc",
+    "file": "jeanluc.png",
+    "size_kb": 114.8,
+    "valid": true,
+    "error": null,
+    "w": 473,
+    "h": 534,
+    "mode": "RGBA",
+    "aspect": 0.89,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          230,
+          230,
+          230
+        ],
+        "hex": "#e6e6e6",
+        "pct": 53.5
+      },
+      {
+        "rgb": [
+          86,
+          88,
+          130
+        ],
+        "hex": "#565882",
+        "pct": 15.5
+      },
+      {
+        "rgb": [
+          54,
+          56,
+          86
+        ],
+        "hex": "#363856",
+        "pct": 4.8
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "蓝色系",
+      "蓝色系"
+    ]
+  },
+  {
+    "id": "judo",
+    "file": "judo.png",
+    "size_kb": 31.3,
+    "valid": true,
+    "error": null,
+    "w": 185,
+    "h": 211,
+    "mode": "RGBA",
+    "aspect": 0.88,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 56.0
+      },
+      {
+        "rgb": [
+          217,
+          200,
+          177
+        ],
+        "hex": "#d9c8b1",
+        "pct": 6.6
+      },
+      {
+        "rgb": [
+          240,
+          233,
+          216
+        ],
+        "hex": "#f0e9d8",
+        "pct": 3.9
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "juniper",
+    "file": "juniper.png",
+    "size_kb": 238.9,
+    "valid": true,
+    "error": null,
+    "w": 529,
+    "h": 673,
+    "mode": "RGBA",
+    "aspect": 0.79,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 42.5
+      },
+      {
+        "rgb": [
+          245,
+          228,
+          192
+        ],
+        "hex": "#f5e4c0",
+        "pct": 8.6
+      },
+      {
+        "rgb": [
+          186,
+          151,
+          139
+        ],
+        "hex": "#ba978b",
+        "pct": 5.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "红色/棕红"
+    ]
+  },
+  {
+    "id": "lila",
+    "file": "lila.png",
+    "size_kb": 221.3,
+    "valid": true,
+    "error": null,
+    "w": 534,
+    "h": 599,
+    "mode": "RGBA",
+    "aspect": 0.89,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 40.1
+      },
+      {
+        "rgb": [
+          157,
+          154,
+          159
+        ],
+        "hex": "#9d9a9f",
+        "pct": 8.3
+      },
+      {
+        "rgb": [
+          253,
+          253,
+          254
+        ],
+        "hex": "#fdfdfe",
+        "pct": 6.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "灰色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "lucky",
+    "file": "lucky.png",
+    "size_kb": 184.4,
+    "valid": true,
+    "error": null,
+    "w": 538,
+    "h": 580,
+    "mode": "RGBA",
+    "aspect": 0.93,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 53.6
+      },
+      {
+        "rgb": [
+          252,
+          226,
+          90
+        ],
+        "hex": "#fce25a",
+        "pct": 9.0
+      },
+      {
+        "rgb": [
+          180,
+          8,
+          26
+        ],
+        "hex": "#b4081a",
+        "pct": 6.5
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "棕褐色"
+    ]
+  },
+  {
+    "id": "lulu",
+    "file": "lulu.png",
+    "size_kb": 225.9,
+    "valid": true,
+    "error": null,
+    "w": 548,
+    "h": 614,
+    "mode": "RGBA",
+    "aspect": 0.89,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 38.0
+      },
+      {
+        "rgb": [
+          248,
+          245,
+          230
+        ],
+        "hex": "#f8f5e6",
+        "pct": 9.3
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "hex": "#fefefe",
+        "pct": 7.7
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "mackenzie",
+    "file": "mackenzie.png",
+    "size_kb": 18.1,
+    "valid": true,
+    "error": null,
+    "w": 127,
+    "h": 172,
+    "mode": "RGBA",
+    "aspect": 0.74,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 49.5
+      },
+      {
+        "rgb": [
+          254,
+          254,
+          254
+        ],
+        "hex": "#fefefe",
+        "pct": 5.9
+      },
+      {
+        "rgb": [
+          33,
+          36,
+          34
+        ],
+        "hex": "#212422",
+        "pct": 5.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "深灰色/黑色"
+    ]
+  },
+  {
+    "id": "marcus",
+    "file": "marcus.png",
+    "size_kb": 182.0,
+    "valid": true,
+    "error": null,
+    "w": 584,
+    "h": 660,
+    "mode": "RGBA",
+    "aspect": 0.88,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 60.2
+      },
+      {
+        "rgb": [
+          85,
+          69,
+          6
+        ],
+        "hex": "#554506",
+        "pct": 5.4
+      },
+      {
+        "rgb": [
+          238,
+          242,
+          241
+        ],
+        "hex": "#eef2f1",
+        "pct": 5.0
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "暖棕色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "maynard",
+    "file": "maynard.png",
+    "size_kb": 270.2,
+    "valid": true,
+    "error": null,
+    "w": 607,
+    "h": 593,
+    "mode": "RGBA",
+    "aspect": 1.02,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 29.4
+      },
+      {
+        "rgb": [
+          157,
+          136,
+          118
+        ],
+        "hex": "#9d8876",
+        "pct": 11.1
+      },
+      {
+        "rgb": [
+          217,
+          209,
+          184
+        ],
+        "hex": "#d9d1b8",
+        "pct": 9.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "暖棕色",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "mia",
+    "file": "mia.png",
+    "size_kb": 244.6,
+    "valid": true,
+    "error": null,
+    "w": 568,
+    "h": 655,
+    "mode": "RGBA",
+    "aspect": 0.87,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 36.2
+      },
+      {
+        "rgb": [
+          229,
+          102,
+          58
+        ],
+        "hex": "#e5663a",
+        "pct": 11.9
+      },
+      {
+        "rgb": [
+          233,
+          223,
+          216
+        ],
+        "hex": "#e9dfd8",
+        "pct": 10.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "红色/棕红",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "missy",
+    "file": "missy.png",
+    "size_kb": 28.0,
+    "valid": true,
+    "error": null,
+    "w": 135,
+    "h": 164,
+    "mode": "RGBA",
+    "aspect": 0.82,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 47.1
+      },
+      {
+        "rgb": [
+          219,
+          165,
+          105
+        ],
+        "hex": "#dba569",
+        "pct": 7.3
+      },
+      {
+        "rgb": [
+          173,
+          145,
+          114
+        ],
+        "hex": "#ad9172",
+        "pct": 6.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "暖棕色"
+    ]
+  },
+  {
+    "id": "mort",
+    "file": "mort.png",
+    "size_kb": 31.5,
+    "valid": true,
+    "error": null,
+    "w": 178,
+    "h": 227,
+    "mode": "RGBA",
+    "aspect": 0.78,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          251,
+          251,
+          251
+        ],
+        "hex": "#fbfbfb",
+        "pct": 36.6
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 12.5
+      },
+      {
+        "rgb": [
+          253,
+          199,
+          154
+        ],
+        "hex": "#fdc79a",
+        "pct": 9.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "mrsretriever",
+    "file": "mrsretriever.png",
+    "size_kb": 266.3,
+    "valid": true,
+    "error": null,
+    "w": 571,
+    "h": 688,
+    "mode": "RGBA",
+    "aspect": 0.83,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 44.8
+      },
+      {
+        "rgb": [
+          231,
+          173,
+          99
+        ],
+        "hex": "#e7ad63",
+        "pct": 6.5
+      },
+      {
+        "rgb": [
+          230,
+          176,
+          98
+        ],
+        "hex": "#e6b062",
+        "pct": 6.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "muffin",
+    "file": "muffin.png",
+    "size_kb": 21.1,
+    "valid": true,
+    "error": null,
+    "w": 130,
+    "h": 151,
+    "mode": "RGBA",
+    "aspect": 0.86,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 43.2
+      },
+      {
+        "rgb": [
+          88,
+          90,
+          97
+        ],
+        "hex": "#585a61",
+        "pct": 7.5
+      },
+      {
+        "rgb": [
+          208,
+          210,
+          212
+        ],
+        "hex": "#d0d2d4",
+        "pct": 5.9
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "深灰色/黑色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "nana",
+    "file": "nana.png",
+    "size_kb": 187.3,
+    "valid": true,
+    "error": null,
+    "w": 516,
+    "h": 689,
+    "mode": "RGBA",
+    "aspect": 0.75,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 58.4
+      },
+      {
+        "rgb": [
+          139,
+          147,
+          207
+        ],
+        "hex": "#8b93cf",
+        "pct": 8.5
+      },
+      {
+        "rgb": [
+          12,
+          8,
+          38
+        ],
+        "hex": "#0c0826",
+        "pct": 5.9
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "蓝色系",
+      "蓝色系"
+    ]
+  },
+  {
+    "id": "pat",
+    "file": "pat.png",
+    "size_kb": 26.2,
+    "valid": true,
+    "error": null,
+    "w": 157,
+    "h": 181,
+    "mode": "RGBA",
+    "aspect": 0.87,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          88,
+          182,
+          72
+        ],
+        "hex": "#58b648",
+        "pct": 60.4
+      },
+      {
+        "rgb": [
+          242,
+          225,
+          121
+        ],
+        "hex": "#f2e179",
+        "pct": 9.4
+      },
+      {
+        "rgb": [
+          247,
+          241,
+          189
+        ],
+        "hex": "#f7f1bd",
+        "pct": 4.6
+      }
+    ],
+    "color_class": [
+      "绿色系",
+      "橙色/金黄",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "pompom",
+    "file": "pompom.png",
+    "size_kb": 137.2,
+    "valid": true,
+    "error": null,
+    "w": 624,
+    "h": 649,
+    "mode": "RGBA",
+    "aspect": 0.96,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          230,
+          230,
+          230
+        ],
+        "hex": "#e6e6e6",
+        "pct": 44.9
+      },
+      {
+        "rgb": [
+          251,
+          250,
+          243
+        ],
+        "hex": "#fbfaf3",
+        "pct": 17.1
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          254
+        ],
+        "hex": "#fffffe",
+        "pct": 5.9
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "pompommom",
+    "file": "pompommom.png",
+    "size_kb": 1042.7,
+    "valid": true,
+    "error": null,
+    "w": 832,
+    "h": 1216,
+    "mode": "RGB",
+    "aspect": 0.68,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          213,
+          249,
+          158
+        ],
+        "hex": "#d5f99e",
+        "pct": 13.9
+      },
+      {
+        "rgb": [
+          249,
+          136,
+          46
+        ],
+        "hex": "#f9882e",
+        "pct": 9.6
+      },
+      {
+        "rgb": [
+          249,
+          133,
+          44
+        ],
+        "hex": "#f9852c",
+        "pct": 9.4
+      }
+    ],
+    "color_class": [
+      "绿色系",
+      "红色/棕红",
+      "红色/棕红"
+    ]
+  },
+  {
+    "id": "pretzel",
+    "file": "pretzel.png",
+    "size_kb": 270.1,
+    "valid": true,
+    "error": null,
+    "w": 609,
+    "h": 680,
+    "mode": "RGBA",
+    "aspect": 0.9,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 45.6
+      },
+      {
+        "rgb": [
+          111,
+          64,
+          48
+        ],
+        "hex": "#6f4030",
+        "pct": 8.4
+      },
+      {
+        "rgb": [
+          204,
+          166,
+          124
+        ],
+        "hex": "#cca67c",
+        "pct": 7.1
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "暖棕色",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "rad",
+    "file": "rad.png",
+    "size_kb": 28.2,
+    "valid": true,
+    "error": null,
+    "w": 168,
+    "h": 221,
+    "mode": "RGBA",
+    "aspect": 0.76,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 51.2
+      },
+      {
+        "rgb": [
+          233,
+          157,
+          103
+        ],
+        "hex": "#e99d67",
+        "pct": 7.4
+      },
+      {
+        "rgb": [
+          229,
+          243,
+          246
+        ],
+        "hex": "#e5f3f6",
+        "pct": 6.0
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "橙色/金黄",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "rupert",
+    "file": "rupert.png",
+    "size_kb": 44.1,
+    "valid": true,
+    "error": null,
+    "w": 150,
+    "h": 230,
+    "mode": "RGBA",
+    "aspect": 0.65,
+    "is_portrait": true,
+    "opaque_pct": 94.5,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 22.7
+      },
+      {
+        "rgb": [
+          32,
+          32,
+          33
+        ],
+        "hex": "#202021",
+        "pct": 9.8
+      },
+      {
+        "rgb": [
+          241,
+          241,
+          240
+        ],
+        "hex": "#f1f1f0",
+        "pct": 7.2
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "深灰色/黑色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "rusty",
+    "file": "rusty.png",
+    "size_kb": 29.2,
+    "valid": true,
+    "error": null,
+    "w": 129,
+    "h": 170,
+    "mode": "RGBA",
+    "aspect": 0.76,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 41.7
+      },
+      {
+        "rgb": [
+          191,
+          75,
+          54
+        ],
+        "hex": "#bf4b36",
+        "pct": 10.4
+      },
+      {
+        "rgb": [
+          241,
+          202,
+          132
+        ],
+        "hex": "#f1ca84",
+        "pct": 6.1
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "红色/棕红",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "shearer",
+    "file": "shearer.png",
+    "size_kb": 1135.1,
+    "valid": true,
+    "error": null,
+    "w": 832,
+    "h": 1216,
+    "mode": "RGB",
+    "aspect": 0.68,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          166,
+          232,
+          244
+        ],
+        "hex": "#a6e8f4",
+        "pct": 16.4
+      },
+      {
+        "rgb": [
+          164,
+          214,
+          89
+        ],
+        "hex": "#a4d659",
+        "pct": 14.4
+      },
+      {
+        "rgb": [
+          245,
+          184,
+          95
+        ],
+        "hex": "#f5b85f",
+        "pct": 10.1
+      }
+    ],
+    "color_class": [
+      "蓝灰色",
+      "绿色系",
+      "橙色/金黄"
+    ]
+  },
+  {
+    "id": "snickers",
+    "file": "snickers.png",
+    "size_kb": 665.2,
+    "valid": true,
+    "error": null,
+    "w": 1402,
+    "h": 1903,
+    "mode": "RGBA",
+    "aspect": 0.74,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 59.1
+      },
+      {
+        "rgb": [
+          60,
+          44,
+          45
+        ],
+        "hex": "#3c2c2d",
+        "pct": 9.2
+      },
+      {
+        "rgb": [
+          59,
+          43,
+          44
+        ],
+        "hex": "#3b2b2c",
+        "pct": 7.1
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "深灰色/黑色",
+      "深灰色/黑色"
+    ]
+  },
+  {
+    "id": "socks",
+    "file": "socks.png",
+    "size_kb": 22.6,
+    "valid": true,
+    "error": null,
+    "w": 129,
+    "h": 167,
+    "mode": "RGBA",
+    "aspect": 0.77,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 53.3
+      },
+      {
+        "rgb": [
+          152,
+          168,
+          210
+        ],
+        "hex": "#98a8d2",
+        "pct": 6.2
+      },
+      {
+        "rgb": [
+          206,
+          215,
+          233
+        ],
+        "hex": "#ced7e9",
+        "pct": 5.6
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "蓝灰色",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "stripe",
+    "file": "stripe.png",
+    "size_kb": 34.5,
+    "valid": true,
+    "error": null,
+    "w": 162,
+    "h": 261,
+    "mode": "RGBA",
+    "aspect": 0.62,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          251,
+          251,
+          251
+        ],
+        "hex": "#fbfbfb",
+        "pct": 36.7
+      },
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 11.8
+      },
+      {
+        "rgb": [
+          147,
+          165,
+          223
+        ],
+        "hex": "#93a5df",
+        "pct": 9.7
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "蓝色系"
+    ]
+  },
+  {
+    "id": "terrier",
+    "file": "terrier.png",
+    "size_kb": 79.5,
+    "valid": true,
+    "error": null,
+    "w": 270,
+    "h": 230,
+    "mode": "RGBA",
+    "aspect": 1.17,
+    "is_portrait": true,
+    "opaque_pct": 94.5,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 19.6
+      },
+      {
+        "rgb": [
+          77,
+          75,
+          82
+        ],
+        "hex": "#4d4b52",
+        "pct": 10.3
+      },
+      {
+        "rgb": [
+          174,
+          172,
+          175
+        ],
+        "hex": "#aeacaf",
+        "pct": 8.8
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "深灰色/黑色",
+      "灰色"
+    ]
+  },
+  {
+    "id": "terriers",
+    "file": "terriers.png",
+    "size_kb": 79.5,
+    "valid": true,
+    "error": null,
+    "w": 270,
+    "h": 230,
+    "mode": "RGBA",
+    "aspect": 1.17,
+    "is_portrait": true,
+    "opaque_pct": 94.5,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 19.6
+      },
+      {
+        "rgb": [
+          77,
+          75,
+          82
+        ],
+        "hex": "#4d4b52",
+        "pct": 10.3
+      },
+      {
+        "rgb": [
+          174,
+          172,
+          175
+        ],
+        "hex": "#aeacaf",
+        "pct": 8.8
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "深灰色/黑色",
+      "灰色"
+    ]
+  },
+  {
+    "id": "trixie",
+    "file": "trixie.png",
+    "size_kb": 37.4,
+    "valid": true,
+    "error": null,
+    "w": 212,
+    "h": 339,
+    "mode": "RGBA",
+    "aspect": 0.63,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 32.9
+      },
+      {
+        "rgb": [
+          251,
+          251,
+          251
+        ],
+        "hex": "#fbfbfb",
+        "pct": 28.3
+      },
+      {
+        "rgb": [
+          217,
+          225,
+          234
+        ],
+        "hex": "#d9e1ea",
+        "pct": 9.4
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  },
+  {
+    "id": "wendy",
+    "file": "wendy.png",
+    "size_kb": 174.4,
+    "valid": true,
+    "error": null,
+    "w": 565,
+    "h": 647,
+    "mode": "RGBA",
+    "aspect": 0.87,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 54.5
+      },
+      {
+        "rgb": [
+          233,
+          228,
+          207
+        ],
+        "hex": "#e9e4cf",
+        "pct": 8.7
+      },
+      {
+        "rgb": [
+          197,
+          187,
+          168
+        ],
+        "hex": "#c5bba8",
+        "pct": 6.0
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "灰色"
+    ]
+  },
+  {
+    "id": "winton",
+    "file": "winton.png",
+    "size_kb": 18.8,
+    "valid": true,
+    "error": null,
+    "w": 115,
+    "h": 126,
+    "mode": "RGBA",
+    "aspect": 0.91,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "hex": "#ffffff",
+        "pct": 45.3
+      },
+      {
+        "rgb": [
+          241,
+          237,
+          229
+        ],
+        "hex": "#f1ede5",
+        "pct": 6.7
+      },
+      {
+        "rgb": [
+          147,
+          114,
+          77
+        ],
+        "hex": "#93724d",
+        "pct": 6.3
+      }
+    ],
+    "color_class": [
+      "白色/浅灰",
+      "白色/浅灰",
+      "暖棕色"
+    ]
+  },
+  {
+    "id": "zara",
+    "file": "zara.png",
+    "size_kb": 1059.1,
+    "valid": true,
+    "error": null,
+    "w": 832,
+    "h": 1216,
+    "mode": "RGB",
+    "aspect": 0.68,
+    "is_portrait": true,
+    "opaque_pct": 100.0,
+    "dominant_colors": [
+      {
+        "rgb": [
+          13,
+          14,
+          15
+        ],
+        "hex": "#0d0e0f",
+        "pct": 13.2
+      },
+      {
+        "rgb": [
+          252,
+          248,
+          237
+        ],
+        "hex": "#fcf8ed",
+        "pct": 12.4
+      },
+      {
+        "rgb": [
+          252,
+          248,
+          236
+        ],
+        "hex": "#fcf8ec",
+        "pct": 10.5
+      }
+    ],
+    "color_class": [
+      "深灰色/黑色",
+      "白色/浅灰",
+      "白色/浅灰"
+    ]
+  }
+]

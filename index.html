@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 Sandbox 自留地</title>
+    <style>
+        /* 这里是简单的样式，让页面好看一点 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f6f8fa;
+            color: #24292e;
+        }
+        h1 { border-bottom: 2px solid #eaecef; padding-bottom: 10px; }
+        .intro { font-size: 1.1em; color: #586069; margin-bottom: 30px; }
+        
+        /* 链接卡片的样式 */
+        .project-list { display: grid; gap: 15px; }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .card h3 { margin: 0 0 5px 0; color: #0366d6; }
+        .card p { margin: 0; color: #586069; font-size: 0.9em; }
+        .tag { 
+            display: inline-block; background: #e1f5fe; color: #0288d1; 
+            padding: 2px 8px; border-radius: 12px; font-size: 0.8em; margin-top: 10px; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 头部介绍区域 -->
+    <header>
+        <h1>🏖️ Welcome to My Sandbox</h1>
+        <p class="intro">这里存放着我的一些网页实验、Demo 和随手写的小玩意。<br>点击下方卡片即可访问具体页面。</p>
+    </header>
+
+    <!-- 2. 页面链接列表（以后有新页面就在这里加） -->
+    <div class="project-list">
+
+        <!-- 示例链接 1 -->
+        <a href="page1.html" class="card">
+            <h3>📄 我的第一个测试页</h3>
+            <p>这是用来测试 HTML 基础布局的页面。</p>
+            <span class="tag">HTML/CSS</span>
+        </a>
+
+        <!-- 示例链接 2 -->
+        <a href="projects/game.html" class="card">
+            <h3>🎮 贪吃蛇小游戏</h3>
+            <p>用 JavaScript 写的一个简单小游戏 demo。</p>
+            <span class="tag">JavaScript</span>
+        </a>
+
+        <!-- 👇 以后每做一个新页面，就复制一段上面的 <a>...</a> 代码放在这里 👇 -->
+
+    </div>
+
+    <footer style="margin-top: 50px; text-align: center; color: #999; font-size: 0.8em;">
+        &copy; 2024 My Sandbox. Built with ❤️ on GitHub Pages.
+    </footer>
+
+</body>
+</html>

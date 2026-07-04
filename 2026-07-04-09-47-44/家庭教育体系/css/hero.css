@@ -1,0 +1,11 @@
+/* ===== Hero / Framework Diagram ===== */
+.hero{padding:64px 0 48px;text-align:center}
+.hero h1{font-size:clamp(32px,5vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:12px;line-height:1.25}
+.hero p{font-size:17px;color:var(--text-secondary);max-width:480px;margin:0 auto 40px}
+.framework-diagram{max-width:900px;margin:0 auto;background:var(--card-bg);border-radius:var(--radius);padding:32px 24px 24px;box-shadow:var(--shadow-md);border:1px solid var(--border);overflow-x:auto}
+.framework-diagram svg{width:100%;min-width:600px;height:auto}
+.framework-node{cursor:pointer;transition:transform .2s,filter .2s}
+.framework-node:hover{filter:brightness(1.1)}
+.framework-diagram-mobile{display:none;flex-direction:column;gap:8px;padding:0}
+.framework-diagram-mobile a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:10px;background:var(--card-bg);border:1px solid var(--border);color:var(--text);font-size:15px;font-weight:600;transition:all .2s}
+.framework-diagram-mobile a:hover{color:var(--accent);border-color:var(--accent);transform:translateX(4px)}
